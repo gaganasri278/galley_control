@@ -201,12 +201,12 @@ export default function AdminOutletsPage() {
 
   if (loading && !outlets.length) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-[400px] rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-12 text-center shadow-sm">
-        <div className="w-10 h-10 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin mb-4" />
-        <div className="text-base font-semibold text-slate-800 dark:text-slate-200">
+      <div className="flex flex-col items-center justify-center min-h-[400px] rounded-3xl border border-[#E5E7EB] dark:border-slate-800 bg-white dark:bg-slate-900/60 p-12 text-center shadow-sm">
+        <div className="w-10 h-10 border-4 border-[#F97316] border-t-transparent rounded-full animate-spin mb-4" />
+        <div className="text-base font-semibold text-[#1F2937] dark:text-slate-200">
           Loading Directory & System State
         </div>
-        <div className="text-xs text-slate-500 mt-1">
+        <div className="text-xs text-[#6B7280] mt-1">
           Fetching multi-tenant organisations, kitchen outlets, and audit logs...
         </div>
       </div>
@@ -216,24 +216,24 @@ export default function AdminOutletsPage() {
   return (
     <div className="space-y-8">
       {/* Page Title & Organisation Filter */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="bg-white dark:bg-slate-900 border border-[#E5E7EB] dark:border-slate-800 rounded-3xl p-6 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h2 className="text-xl font-extrabold text-slate-900 dark:text-white tracking-tight flex items-center gap-2">
-            <Store className="w-5 h-5 text-indigo-600" />
+          <h2 className="text-xl font-extrabold text-[#1F2937] dark:text-white tracking-tight flex items-center gap-2">
+            <Store className="w-5 h-5 text-[#F97316]" />
             <span>Campus Organisations & Outlet Directory</span>
           </h2>
-          <p className="text-xs text-slate-500 mt-1">
+          <p className="text-xs text-[#6B7280] mt-1">
             Approve registered colleges, provision manager credentials, and configure service level agreements.
           </p>
         </div>
 
         <div className="flex items-center gap-2 text-xs">
-          <span className="text-slate-500 font-semibold">Filter Org:</span>
+          <span className="text-[#6B7280] font-semibold">Filter Org:</span>
           <select
             aria-label="Filter overview by organisation"
             value={selectedOrgId}
             onChange={(e) => setSelectedOrgId(e.target.value)}
-            className="rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 px-3.5 py-2 text-slate-800 dark:text-slate-200 font-semibold focus:outline-none"
+            className="rounded-2xl bg-[#FFF7ED] dark:bg-slate-950 border border-[#E5E7EB] dark:border-slate-700 px-3.5 py-2 text-[#1F2937] dark:text-slate-200 font-semibold focus:outline-none focus:ring-2 focus:ring-[#F97316]"
           >
             <option value="">All Organisations ({organisations.length})</option>
             {organisations.map((org) => (
@@ -288,8 +288,8 @@ export default function AdminOutletsPage() {
                     <div className="text-[11px] text-slate-500">{org.contact_email}</div>
                   </td>
                   <td className="py-3 px-3">
-                    <div className="font-mono text-indigo-600 dark:text-indigo-400 font-semibold">{org.slug}</div>
-                    <div className="text-[11px] text-slate-500">{org.campus_location || "—"}</div>
+                    <div className="font-mono text-[#F97316] dark:text-orange-400 font-semibold">{org.slug}</div>
+                    <div className="text-[11px] text-[#6B7280]">{org.campus_location || "—"}</div>
                   </td>
                   <td className="py-3 px-3 text-slate-600 dark:text-slate-300 font-medium">
                     {org.outlet_count} counters • {org.user_count} accounts
@@ -379,7 +379,7 @@ export default function AdminOutletsPage() {
           <button
             type="submit"
             disabled={creatingOutlet}
-            className="rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-4 py-2.5 shadow-sm inline-flex items-center justify-center gap-1.5 transition"
+            className="rounded-2xl bg-[#F97316] hover:bg-[#EA580C] text-white font-bold px-4 py-2.5 shadow-sm inline-flex items-center justify-center gap-1.5 transition"
           >
             <Plus className="w-4 h-4" />
             <span>{creatingOutlet ? "Provisioning..." : "Add Counter"}</span>
@@ -418,20 +418,20 @@ export default function AdminOutletsPage() {
                 </span>
               </div>
 
-              <div className="grid grid-cols-3 gap-2 rounded-2xl bg-slate-50 dark:bg-slate-950 p-3 text-center border border-slate-100 dark:border-slate-800">
+              <div className="grid grid-cols-3 gap-2 rounded-2xl bg-[#FFF7ED] dark:bg-slate-950 p-3 text-center border border-[#FFEDD5] dark:border-slate-800">
                 <div>
-                  <div className="text-sm font-black text-slate-900 dark:text-white">{o.open_orders}</div>
-                  <div className="text-[10px] text-slate-400">Queue</div>
+                  <div className="text-sm font-black text-[#1F2937] dark:text-white">{o.open_orders}</div>
+                  <div className="text-[10px] text-[#6B7280]">Queue</div>
                 </div>
                 <div>
-                  <div className="text-sm font-black text-slate-900 dark:text-white">{o.low_stock_count}</div>
-                  <div className="text-[10px] text-slate-400">Low Stock</div>
+                  <div className="text-sm font-black text-[#1F2937] dark:text-white">{o.low_stock_count}</div>
+                  <div className="text-[10px] text-[#6B7280]">Low Stock</div>
                 </div>
                 <div>
-                  <div className="text-sm font-black text-indigo-600 dark:text-indigo-400">
+                  <div className="text-sm font-black text-[#F97316] dark:text-orange-400">
                     ₹{Number(o.live_revenue || 0).toFixed(0)}
                   </div>
-                  <div className="text-[10px] text-slate-400">Sales</div>
+                  <div className="text-[10px] text-[#6B7280]">Sales</div>
                 </div>
               </div>
 
@@ -500,7 +500,7 @@ export default function AdminOutletsPage() {
                   type="button"
                   disabled={savingId === o.id}
                   onClick={() => handleSaveOutlet(o.id, o.name)}
-                  className="w-full py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold transition shadow-sm inline-flex items-center justify-center gap-2"
+                  className="w-full py-2.5 rounded-2xl bg-[#F97316] hover:bg-[#EA580C] text-white font-bold transition shadow-sm inline-flex items-center justify-center gap-2"
                 >
                   <Save className="w-3.5 h-3.5" />
                   <span>{savingId === o.id ? "Saving..." : "Save Configuration"}</span>
@@ -513,9 +513,9 @@ export default function AdminOutletsPage() {
 
       {/* Provision Manager & User Accounts Directory */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <section className="lg:col-span-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-sm space-y-4 text-xs">
-          <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
-            <UserPlus className="w-4 h-4 text-indigo-600" />
+        <section className="lg:col-span-4 bg-white dark:bg-slate-900 border border-[#E5E7EB] dark:border-slate-800 rounded-3xl p-6 shadow-sm space-y-4 text-xs">
+          <h3 className="text-sm font-bold text-[#1F2937] dark:text-white flex items-center gap-2 pb-3 border-b border-[#E5E7EB] dark:border-slate-800">
+            <UserPlus className="w-4 h-4 text-[#F97316]" />
             <span>Provision Outlet Supervisor</span>
           </h3>
 
@@ -582,7 +582,7 @@ export default function AdminOutletsPage() {
             <button
               type="submit"
               disabled={creatingMgr}
-              className="w-full py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold transition shadow-sm"
+              className="w-full py-2.5 rounded-2xl bg-[#F97316] hover:bg-[#EA580C] text-white font-bold transition shadow-sm"
             >
               {creatingMgr ? "Creating..." : "Create Supervisor Account"}
             </button>
@@ -590,10 +590,10 @@ export default function AdminOutletsPage() {
         </section>
 
         {/* User Accounts Directory */}
-        <section className="lg:col-span-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-sm space-y-4">
-          <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
-            <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <Users className="w-4 h-4 text-indigo-600" />
+        <section className="lg:col-span-8 bg-white dark:bg-slate-900 border border-[#E5E7EB] dark:border-slate-800 rounded-3xl p-6 shadow-sm space-y-4">
+          <div className="flex items-center justify-between pb-3 border-b border-[#E5E7EB] dark:border-slate-800">
+            <h3 className="text-sm font-bold text-[#1F2937] dark:text-white flex items-center gap-2">
+              <Users className="w-4 h-4 text-[#F97316]" />
               <span>User Directory & Role Permissions ({users.length})</span>
             </h3>
             <span className="text-[11px] text-emerald-600 font-bold flex items-center gap-1">
@@ -619,7 +619,7 @@ export default function AdminOutletsPage() {
                   <tr key={u.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
                     <td className="py-2.5 px-3 font-bold text-slate-900 dark:text-white">{u.full_name}</td>
                     <td className="py-2.5 px-3 text-slate-500">{u.username}</td>
-                    <td className="py-2.5 px-3 font-semibold uppercase text-indigo-600 dark:text-indigo-400 text-[10px]">
+                    <td className="py-2.5 px-3 font-semibold uppercase text-[#F97316] dark:text-orange-400 text-[10px]">
                       {u.role}
                     </td>
                     <td className="py-2.5 px-3 text-slate-500">{u.outlet_name || "Campus-Wide"}</td>
@@ -652,9 +652,9 @@ export default function AdminOutletsPage() {
       </div>
 
       {/* System Audit Trail Stream */}
-      <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-sm space-y-4">
-        <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
-          <FileText className="w-4 h-4 text-indigo-600" />
+      <section className="bg-white dark:bg-slate-900 border border-[#E5E7EB] dark:border-slate-800 rounded-3xl p-6 shadow-sm space-y-4">
+        <h3 className="text-sm font-bold text-[#1F2937] dark:text-white flex items-center gap-2 pb-3 border-b border-[#E5E7EB] dark:border-slate-800">
+          <FileText className="w-4 h-4 text-[#F97316]" />
           <span>System Audit Log ({auditLogs.length})</span>
         </h3>
 
@@ -662,10 +662,10 @@ export default function AdminOutletsPage() {
           {auditLogs.map((log) => (
             <div
               key={log.id}
-              className="rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2"
+              className="rounded-2xl bg-[#FFF7ED] dark:bg-slate-950 border border-[#FFEDD5] dark:border-slate-800 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2"
             >
               <div>
-                <span className="font-bold text-indigo-600 dark:text-indigo-400">{log.action}</span>{" "}
+                <span className="font-bold text-[#F97316] dark:text-orange-400">{log.action}</span>{" "}
                 <span className="text-slate-400">({log.resource_type}:{log.resource_id || "-"})</span>{" "}
                 <span className="text-slate-600 dark:text-slate-300">{log.details_json || ""}</span>
               </div>

@@ -234,18 +234,18 @@ export default function AiAssistantPanel({
   };
 
   return (
-    <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-sm space-y-4">
+    <section className="bg-white dark:bg-slate-900 border border-[#E5E7EB] dark:border-slate-800 rounded-3xl p-6 shadow-sm space-y-4">
       {/* Header with Title & Action Controls */}
-      <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100 dark:border-slate-800">
+      <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#E5E7EB] dark:border-slate-800">
         <div className="flex items-center gap-3">
-          <div className="h-10 w-10 rounded-2xl bg-indigo-50 dark:bg-indigo-950 flex items-center justify-center text-indigo-600 dark:text-indigo-400">
+          <div className="h-10 w-10 rounded-2xl bg-[#FFEDD5] dark:bg-orange-950 flex items-center justify-center text-[#F97316] dark:text-orange-400">
             <Bot className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="text-sm font-extrabold text-slate-900 dark:text-white tracking-tight">
-              Galley AI Copilot (Orchestrator Agent)
+            <h3 className="text-sm font-extrabold text-[#1F2937] dark:text-white tracking-tight">
+              Orderly AI Copilot (Orchestrator Agent)
             </h3>
-            <p className="text-[11px] text-slate-500">
+            <p className="text-[11px] text-[#6B7280]">
               {authConfig?.ai_live_configured
                 ? `Powered by Google Gemini (${authConfig.ai_provider}) with role-isolated database tools`
                 : "Deterministic verification mode (real DB tools active)"}
@@ -257,15 +257,15 @@ export default function AiAssistantPanel({
           <button
             type="button"
             onClick={() => setShowHistory((s) => !s)}
-            className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 inline-flex items-center gap-1.5 transition"
+            className="px-3 py-1.5 rounded-xl border border-[#E5E7EB] dark:border-slate-700 bg-[#FFF7ED] dark:bg-slate-800 text-[#1F2937] dark:text-slate-200 hover:bg-[#FFEDD5] inline-flex items-center gap-1.5 transition"
           >
-            <History className="w-3.5 h-3.5 text-indigo-500" />
+            <History className="w-3.5 h-3.5 text-[#F97316]" />
             <span>Threads ({conversations.length})</span>
           </button>
           <button
             type="button"
             onClick={handleNewChat}
-            className="px-3 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-100 font-bold inline-flex items-center gap-1.5 transition"
+            className="px-3 py-1.5 rounded-xl bg-[#FFEDD5] dark:bg-orange-950 text-[#EA580C] dark:text-orange-300 hover:bg-orange-200 font-bold inline-flex items-center gap-1.5 transition"
           >
             <MessageSquarePlus className="w-3.5 h-3.5" />
             <span>New Chat</span>
@@ -275,12 +275,12 @@ export default function AiAssistantPanel({
 
       {/* History Drawer */}
       {showHistory && (
-        <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-3.5 space-y-2 max-h-48 overflow-y-auto text-xs animate-in fade-in duration-200">
-          <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400 px-1">
+        <div className="rounded-2xl border border-[#E5E7EB] dark:border-slate-800 bg-[#FFF7ED] dark:bg-slate-950 p-3.5 space-y-2 max-h-48 overflow-y-auto text-xs animate-in fade-in duration-200">
+          <div className="text-[10px] font-bold uppercase tracking-wider text-[#6B7280] px-1">
             Archived Discussions
           </div>
           {conversations.length === 0 ? (
-            <div className="text-slate-400 py-2 text-center">No previous conversations yet.</div>
+            <div className="text-[#6B7280] py-2 text-center">No previous conversations yet.</div>
           ) : (
             conversations.map((c) => (
               <div
@@ -288,8 +288,8 @@ export default function AiAssistantPanel({
                 onClick={() => handleSelectConversation(c.id)}
                 className={`flex items-center justify-between gap-2 px-3 py-2 rounded-xl cursor-pointer transition ${
                   activeConvId === c.id
-                    ? "bg-indigo-600 text-white font-semibold"
-                    : "hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300"
+                    ? "bg-[#F97316] text-white font-semibold"
+                    : "hover:bg-[#FFEDD5] dark:hover:bg-slate-800 text-[#1F2937] dark:text-slate-300"
                 }`}
               >
                 <span className="truncate">{c.title}</span>
@@ -315,7 +315,7 @@ export default function AiAssistantPanel({
             type="button"
             disabled={streaming}
             onClick={() => handleSend(qp)}
-            className="text-[11px] font-medium px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-indigo-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition disabled:opacity-50"
+            className="text-[11px] font-medium px-3 py-1.5 rounded-xl bg-[#FFF7ED] dark:bg-slate-800/80 border border-[#FFEDD5] dark:border-slate-700 text-[#1F2937] dark:text-slate-300 hover:border-[#F97316] hover:bg-[#FFEDD5] hover:text-[#EA580C] dark:hover:text-orange-400 transition disabled:opacity-50"
           >
             {qp}
           </button>
@@ -331,26 +331,26 @@ export default function AiAssistantPanel({
 
       {/* Multi-turn Chat Thread */}
       {messages.length > 0 && (
-        <div className="space-y-4 max-h-[380px] overflow-y-auto pr-2 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/60 p-4">
+        <div className="space-y-4 max-h-[380px] overflow-y-auto pr-2 rounded-2xl border border-[#E5E7EB] dark:border-slate-800 bg-[#FFF7ED]/50 dark:bg-slate-950/60 p-4">
           {messages.map((m) => (
             <div
               key={m.id}
               className={`rounded-2xl p-4 text-xs space-y-2 shadow-xs transition ${
                 m.sender === "user"
-                  ? "bg-indigo-600 text-white ml-8 sm:ml-16 shadow-indigo-600/20"
-                  : "bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-100 mr-4 sm:mr-12"
+                  ? "bg-[#F97316] text-white ml-8 sm:ml-16 shadow-orange-500/20"
+                  : "bg-white dark:bg-slate-900 border border-[#E5E7EB] dark:border-slate-800 text-[#1F2937] dark:text-slate-100 mr-4 sm:mr-12"
               }`}
             >
               <div className="flex flex-wrap items-center justify-between gap-2 text-[10px]">
-                <span className={`font-bold uppercase tracking-wider ${m.sender === "user" ? "text-indigo-100" : "text-indigo-600 dark:text-indigo-400"}`}>
-                  {m.sender === "user" ? user?.full_name || "You" : "Central Orchestrator"}
+                <span className={`font-bold uppercase tracking-wider ${m.sender === "user" ? "text-orange-100" : "text-[#EA580C] dark:text-orange-400"}`}>
+                  {m.sender === "user" ? user?.full_name || "You" : "Orderly Orchestrator"}
                 </span>
                 {m.sender === "assistant" && !m.streaming && m.ai_mode && (
                   <span
                     className={`px-2 py-0.5 rounded-full font-bold ${
                       m.ai_mode === "live_llm"
                         ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300"
-                        : "bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300"
+                        : "bg-[#FFEDD5] text-[#EA580C] dark:bg-orange-950 dark:text-orange-300"
                     }`}
                   >
                     {m.ai_mode === "live_llm" ? "Live Gemini AI" : "Verified DB Mode"}
@@ -363,7 +363,7 @@ export default function AiAssistantPanel({
               </div>
 
               {m.fallback_reason && (
-                <div className="rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 px-3 py-2 text-[11px] text-amber-900 dark:text-amber-200">
+                <div className="rounded-xl bg-[#FFF7ED] dark:bg-orange-950/40 border border-[#FFEDD5] dark:border-orange-800 px-3 py-2 text-[11px] text-[#1F2937] dark:text-orange-200">
                   <strong>Notice:</strong> {m.fallback_reason}
                 </div>
               )}
@@ -375,7 +375,7 @@ export default function AiAssistantPanel({
                       key={it.id}
                       type="button"
                       onClick={() => onAddToCart(it)}
-                      className="px-3 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 text-indigo-700 dark:text-indigo-300 font-bold hover:bg-indigo-100 inline-flex items-center gap-1.5 transition"
+                      className="px-3 py-1.5 rounded-xl bg-[#FFF7ED] dark:bg-orange-950/60 border border-[#FFEDD5] dark:border-orange-800 text-[#EA580C] dark:text-orange-300 font-bold hover:bg-[#FFEDD5] inline-flex items-center gap-1.5 transition"
                     >
                       <Sparkles className="w-3.5 h-3.5" />
                       <span>+ {it.name} (₹{it.price})</span>
@@ -385,8 +385,8 @@ export default function AiAssistantPanel({
               )}
 
               {m.agents_invoked?.length > 0 && (
-                <div className="pt-2 border-t border-slate-100 dark:border-slate-800 text-[10px] text-slate-400">
-                  Agents invoked: <span className="font-semibold text-slate-700 dark:text-slate-300">{m.agents_invoked.join(" → ")}</span>
+                <div className="pt-2 border-t border-[#E5E7EB] dark:border-slate-800 text-[10px] text-[#6B7280]">
+                  Agents invoked: <span className="font-semibold text-[#1F2937] dark:text-slate-300">{m.agents_invoked.join(" → ")}</span>
                 </div>
               )}
             </div>
@@ -408,12 +408,12 @@ export default function AiAssistantPanel({
           placeholder="Ask for food recommendations, outlet prep time, stockouts, or analytics..."
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          className="flex-1 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 px-4 py-3 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          className="flex-1 rounded-2xl bg-[#FFF7ED]/60 dark:bg-slate-950 border border-[#E5E7EB] dark:border-slate-700 px-4 py-3 text-xs text-[#1F2937] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#F97316]"
         />
         <button
           type="submit"
           disabled={streaming || !input.trim()}
-          className="px-5 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs transition shadow-md shadow-indigo-600/30 disabled:opacity-40 flex items-center gap-2 shrink-0"
+          className="px-5 py-3 rounded-2xl bg-[#F97316] hover:bg-[#EA580C] text-white font-bold text-xs transition shadow-md shadow-orange-500/25 disabled:opacity-40 flex items-center gap-2 shrink-0"
         >
           <Send className="w-3.5 h-3.5" />
           <span>{streaming ? "Replying..." : "Ask Copilot"}</span>

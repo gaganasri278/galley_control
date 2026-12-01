@@ -429,7 +429,7 @@ def _system_prompt_for_role(
         scope_desc = f"Student of '{org_name}' (restricted strictly to this organisation)"
 
     return (
-        "You are Galley Control's Central Orchestrator AI Assistant coordinating specialised agents "
+        "You are Orderly's Central Orchestrator AI Assistant coordinating specialised agents "
         "(Ordering Agent, Inventory Agent, Queue Management Agent, Customer Support Agent, "
         "Review & Feedback Agent, and Outlet Performance Agent).\n"
         f"Authenticated User: {user_name} | Scope: {scope_desc}.\n"

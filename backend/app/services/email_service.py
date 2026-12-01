@@ -30,31 +30,31 @@ def _build_html_body(full_name: str, reset_url: str, ttl_minutes: int) -> str:
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Reset Your Password — Galley Control</title>
+  <title>Reset Your Password — Orderly</title>
   <style>
-    body {{ font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #f8fafc; margin: 0; padding: 24px; color: #1e293b; }}
-    .container {{ max-width: 560px; margin: 0 auto; background: #ffffff; border-radius: 16px; border: 1px solid #e2e8f0; overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); }}
-    .header {{ background: linear-gradient(135deg, #4338ca 0%, #6366f1 100%); padding: 32px 28px; text-align: center; color: #ffffff; }}
-    .header h1 {{ margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.5px; }}
-    .header p {{ margin: 6px 0 0 0; font-size: 13px; opacity: 0.9; }}
-    .content {{ padding: 32px 28px; font-size: 14px; line-height: 1.6; color: #334155; }}
-    .greeting {{ font-size: 16px; font-weight: 700; color: #0f172a; margin-bottom: 12px; }}
+    body {{ font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #FFF7ED; margin: 0; padding: 24px; color: #1F2937; }}
+    .container {{ max-width: 560px; margin: 0 auto; background: #FFFFFF; border-radius: 16px; border: 1px solid #E5E7EB; overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); }}
+    .header {{ background: linear-gradient(135deg, #EA580C 0%, #F97316 100%); padding: 32px 28px; text-align: center; color: #FFFFFF; }}
+    .header h1 {{ margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -0.5px; }}
+    .header p {{ margin: 6px 0 0 0; font-size: 13px; opacity: 0.95; }}
+    .content {{ padding: 32px 28px; font-size: 14px; line-height: 1.6; color: #1F2937; }}
+    .greeting {{ font-size: 16px; font-weight: 700; color: #1F2937; margin-bottom: 12px; }}
     .btn-container {{ text-align: center; margin: 28px 0; }}
-    .btn {{ display: inline-block; background-color: #4f46e5; color: #ffffff !important; font-weight: 700; font-size: 14px; padding: 14px 28px; text-decoration: none; border-radius: 12px; box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25); }}
-    .fallback {{ font-size: 12px; color: #64748b; background-color: #f8fafc; padding: 12px; border-radius: 8px; word-break: break-all; border: 1px solid #e2e8f0; margin-top: 20px; }}
-    .notice {{ font-size: 12px; color: #64748b; margin-top: 24px; padding-top: 16px; border-top: 1px solid #f1f5f9; }}
-    .footer {{ background-color: #f8fafc; padding: 20px 28px; text-align: center; font-size: 11px; color: #94a3b8; border-top: 1px solid #e2e8f0; }}
+    .btn {{ display: inline-block; background-color: #F97316; color: #FFFFFF !important; font-weight: 700; font-size: 14px; padding: 14px 28px; text-decoration: none; border-radius: 12px; box-shadow: 0 4px 12px rgba(249, 115, 22, 0.25); }}
+    .fallback {{ font-size: 12px; color: #6B7280; background-color: #FFF7ED; padding: 12px; border-radius: 8px; word-break: break-all; border: 1px solid #FFEDD5; margin-top: 20px; }}
+    .notice {{ font-size: 12px; color: #6B7280; margin-top: 24px; padding-top: 16px; border-top: 1px solid #E5E7EB; }}
+    .footer {{ background-color: #FFF7ED; padding: 20px 28px; text-align: center; font-size: 11px; color: #6B7280; border-top: 1px solid #E5E7EB; }}
   </style>
 </head>
 <body>
   <div class="container">
     <div class="header">
-      <h1>GALLEY CONTROL</h1>
-      <p>Campus Canteen Management Platform</p>
+      <h1>Orderly</h1>
+      <p>Digital Ordering &amp; Canteen Management Platform</p>
     </div>
     <div class="content">
       <div class="greeting">Hello {name_display},</div>
-      <p>A password reset was requested for your Galley Control account. Click the button below to choose a new password:</p>
+      <p>A password reset was requested for your Orderly account. Click the button below to choose a new password:</p>
       
       <div class="btn-container">
         <a href="{reset_url}" class="btn" target="_blank" rel="noopener noreferrer">Reset Your Password</a>
@@ -64,7 +64,7 @@ def _build_html_body(full_name: str, reset_url: str, ttl_minutes: int) -> str:
       
       <div class="fallback">
         If the button above does not work, copy and paste this link into your browser:<br>
-        <a href="{reset_url}" style="color: #4f46e5;">{reset_url}</a>
+        <a href="{reset_url}" style="color: #F97316;">{reset_url}</a>
       </div>
 
       <div class="notice">
@@ -72,7 +72,7 @@ def _build_html_body(full_name: str, reset_url: str, ttl_minutes: int) -> str:
       </div>
     </div>
     <div class="footer">
-      Protected by Galley Control multi-tenant authentication &bull; Automated security notification
+      Protected by Orderly multi-tenant authentication &bull; Automated security notification
     </div>
   </div>
 </body>
@@ -85,11 +85,11 @@ def _build_text_body(full_name: str, reset_url: str, ttl_minutes: int) -> str:
     name_display = full_name.strip() if full_name else "Campus User"
     return (
         f"Hello {name_display},\n\n"
-        "A password reset was requested for your Galley Control account.\n\n"
+        "A password reset was requested for your Orderly account.\n\n"
         f"Open the link below to set a new password:\n{reset_url}\n\n"
         f"Note: This link is single-use and expires in {ttl_minutes} minutes.\n\n"
         "If you did not request this, you can safely ignore this message. Your password will remain unchanged.\n\n"
-        "— Galley Control Security Team"
+        "— Orderly Security Team"
     )
 
 
@@ -117,7 +117,7 @@ def send_password_reset_email(to_email: str, full_name: str, reset_url: str) -> 
         return {"delivered": False, "mode": "dev_server_log"}
 
     msg = EmailMessage()
-    msg["Subject"] = "Galley Control - Reset Your Password"
+    msg["Subject"] = "Orderly - Reset Your Password"
     msg["From"] = settings.smtp_from
     msg["To"] = clean_to
     msg["Date"] = formatdate(localtime=True)

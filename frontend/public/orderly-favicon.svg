@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="16" fill="#F97316"/>
+  <!-- Cloche / Food Dish Dome -->
+  <path d="M16 39C16 29.6112 23.1634 22 32 22C40.8366 22 48 29.6112 48 39H16Z" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Top Cloche Handle -->
+  <circle cx="32" cy="17.5" r="2.75" fill="#FFFFFF"/>
+  <!-- Serving Tray Base -->
+  <path d="M12 44.5H52" stroke="#FFFFFF" stroke-width="3.8" stroke-linecap="round"/>
+  <!-- Orderly Checkmark Accent Inside Dome -->
+  <path d="M26 33.5L30.2 37.5L38.5 29" stroke="#FFF7ED" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

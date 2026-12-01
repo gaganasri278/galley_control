@@ -87,12 +87,12 @@ export default function ManagerDashboard() {
 
   if (loading && !summary) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-[400px] rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-12 text-center shadow-sm">
-        <div className="w-10 h-10 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin mb-4" />
-        <div className="text-base font-semibold text-slate-800 dark:text-slate-200">
+      <div className="flex flex-col items-center justify-center min-h-[400px] rounded-3xl border border-[#E5E7EB] dark:border-slate-800 bg-white dark:bg-slate-900/60 p-12 text-center shadow-sm">
+        <div className="w-10 h-10 border-4 border-[#F97316] border-t-transparent rounded-full animate-spin mb-4" />
+        <div className="text-base font-semibold text-[#1F2937] dark:text-slate-200">
           Synthesizing Multi-Tenant Intelligence
         </div>
-        <div className="text-xs text-slate-500 mt-1">
+        <div className="text-xs text-[#6B7280] mt-1">
           Consolidating telemetry from Central Orchestrator & 8 Specialised AI Agents...
         </div>
       </div>
@@ -117,18 +117,18 @@ export default function ManagerDashboard() {
   return (
     <div className="space-y-8">
       {/* Header & Tenant Selector */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="bg-white dark:bg-slate-900 border border-[#E5E7EB] dark:border-slate-800 rounded-3xl p-6 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
-            <span className="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-[#F97316] dark:text-orange-400">
               Platform Governance Console
             </span>
           </div>
-          <h2 className="text-xl font-extrabold text-slate-900 dark:text-white tracking-tight mt-0.5">
+          <h2 className="text-xl font-extrabold text-[#1F2937] dark:text-white tracking-tight mt-0.5">
             Cross-Organisation Operations & Multi-Agent Telemetry
           </h2>
-          <p className="text-xs text-slate-500 mt-1">
+          <p className="text-xs text-[#6B7280] mt-1">
             Governance across {organisations.length || 1} campus organisations, {outlets.length} active counters, and autonomous agents.
           </p>
         </div>
@@ -138,7 +138,7 @@ export default function ManagerDashboard() {
             aria-label="Scope analytics by organisation"
             value={selectedOrgId}
             onChange={(e) => setSelectedOrgId(e.target.value)}
-            className="rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 px-4 py-2.5 text-xs font-semibold text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            className="rounded-2xl bg-[#FFF7ED] dark:bg-slate-950 border border-[#E5E7EB] dark:border-slate-700 px-4 py-2.5 text-xs font-semibold text-[#1F2937] dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-[#F97316]"
           >
             <option value="">All Organisations ({organisations.length})</option>
             {organisations.map((org) => (
@@ -150,15 +150,15 @@ export default function ManagerDashboard() {
 
           <Link
             to="/admin/outlets"
-            className="px-4 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-50 inline-flex items-center gap-2 shadow-xs transition"
+            className="px-4 py-2.5 rounded-2xl border border-[#E5E7EB] dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-bold text-[#1F2937] dark:text-slate-200 hover:bg-[#FFEDD5]/60 inline-flex items-center gap-2 shadow-xs transition"
           >
-            <Store className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+            <Store className="w-4 h-4 text-[#F97316] dark:text-orange-400" />
             <span>Manage Outlets & Users</span>
           </Link>
 
           <Link
             to="/admin/scanner"
-            className="px-4 py-2.5 rounded-2xl bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-700 inline-flex items-center gap-2 shadow-md shadow-indigo-600/30 transition"
+            className="px-4 py-2.5 rounded-2xl bg-[#F97316] text-white text-xs font-bold hover:bg-[#EA580C] inline-flex items-center gap-2 shadow-md shadow-[#F97316]/25 transition"
           >
             <QrCode className="w-4 h-4" />
             <span>QR Scanner</span>
@@ -167,13 +167,13 @@ export default function ManagerDashboard() {
       </div>
 
       {/* Orchestrator + 8 Agents Banner */}
-      <div className="rounded-3xl border border-indigo-200 dark:border-indigo-900/60 bg-gradient-to-r from-indigo-500/10 via-slate-100/50 to-indigo-500/5 dark:from-indigo-950/40 dark:via-slate-900 dark:to-indigo-950/20 p-5 space-y-3 shadow-xs">
+      <div className="rounded-3xl border border-[#FFEDD5] dark:border-orange-900/60 bg-gradient-to-r from-[#FFF7ED] via-white to-[#FFEDD5]/40 dark:from-orange-950/40 dark:via-slate-900 dark:to-orange-950/20 p-5 space-y-3 shadow-xs">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2 text-indigo-700 dark:text-indigo-300 text-xs font-bold uppercase tracking-wider">
+          <div className="flex items-center gap-2 text-[#EA580C] dark:text-orange-300 text-xs font-bold uppercase tracking-wider">
             <Sparkles className="w-4 h-4" />
             <span>{summary.orchestrator} • 8 Active Specialized AI Agents</span>
           </div>
-          <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-900 text-indigo-800 dark:text-indigo-300 font-semibold">
+          <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-[#FFEDD5] dark:bg-orange-900/60 text-[#EA580C] dark:text-orange-200 font-semibold">
             Live Isolation Enforced
           </span>
         </div>
@@ -298,7 +298,7 @@ export default function ManagerDashboard() {
                   <button
                     type="button"
                     onClick={() => handleResolveSecurity(ev.id)}
-                    className="shrink-0 px-2.5 py-1 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 font-semibold text-[11px]"
+                    className="shrink-0 px-2.5 py-1 rounded-xl bg-[#FFF7ED] dark:bg-orange-950/60 text-[#F97316] dark:text-orange-400 hover:bg-[#FFEDD5] font-semibold text-[11px] transition"
                   >
                     Resolve
                   </button>
@@ -314,9 +314,9 @@ export default function ManagerDashboard() {
       </div>
 
       {/* Outlet Performance Benchmarking Table */}
-      <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-sm space-y-4">
-        <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-          <Store className="w-4 h-4 text-indigo-600" />
+      <section className="bg-white dark:bg-slate-900 border border-[#E5E7EB] dark:border-slate-800 rounded-3xl p-6 shadow-sm space-y-4">
+        <h3 className="text-sm font-bold text-[#1F2937] dark:text-white flex items-center gap-2">
+          <Store className="w-4 h-4 text-[#F97316]" />
           <span>Outlet Counters Benchmarking & Bottleneck Analysis</span>
         </h3>
 
@@ -404,10 +404,10 @@ export default function ManagerDashboard() {
                     {row.slots.map((cell) => {
                       const bg =
                         cell.orders >= 2
-                          ? "bg-indigo-600 text-white"
+                          ? "bg-[#F97316] text-white"
                           : cell.orders === 1
-                            ? "bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-bold"
-                            : "bg-slate-100 dark:bg-slate-800 text-slate-400";
+                            ? "bg-[#FFEDD5] dark:bg-orange-950 text-[#EA580C] dark:text-orange-300 font-bold"
+                            : "bg-[#FFF7ED] dark:bg-slate-800 text-[#6B7280]";
                       return (
                         <td key={cell.slot} className="p-1">
                           <div

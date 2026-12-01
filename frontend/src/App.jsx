@@ -17,9 +17,9 @@ function RootRedirect() {
   const { user, authLoading } = useAuth();
   if (authLoading) {
     return (
-      <div className="min-h-screen bg-navy-950 text-slate-100 flex items-center justify-center p-6">
-        <div className="rounded-2xl border border-slate-800 bg-navy-900/80 px-6 py-5 text-sm text-slate-300">
-          Checking session...
+      <div className="min-h-screen bg-white dark:bg-slate-900 text-[#1F2937] dark:text-slate-100 flex items-center justify-center p-6">
+        <div className="rounded-2xl border border-[#E5E7EB] dark:border-slate-800 bg-[#FFF7ED] dark:bg-slate-800 px-6 py-5 text-sm font-medium text-[#1F2937] dark:text-slate-200 shadow-sm">
+          Loading Orderly...
         </div>
       </div>
     );

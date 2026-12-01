@@ -4,16 +4,24 @@
 
 @layer base {
   :root {
-    --bg-page: #f8fafc;
-    --text-primary: #0f172a;
+    --bg-page: #ffffff;
+    --bg-cream: #fff7ed;
+    --text-primary: #1f2937;
+    --text-secondary: #6b7280;
     --card-bg: #ffffff;
-    --card-border: #e2e8f0;
+    --card-border: #e5e7eb;
+    --accent-orange: #f97316;
+    --accent-orange-light: #ffedd5;
   }
   .dark {
-    --bg-page: #0b0f19;
-    --text-primary: #f8fafc;
-    --card-bg: #111827;
-    --card-border: #1f2937;
+    --bg-page: #111827;
+    --bg-cream: #1f2937;
+    --text-primary: #f9fafb;
+    --text-secondary: #9ca3af;
+    --card-bg: #1f2937;
+    --card-border: #374151;
+    --accent-orange: #f97316;
+    --accent-orange-light: #431407;
   }
 
   body {

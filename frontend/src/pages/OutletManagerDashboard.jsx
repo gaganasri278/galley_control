@@ -53,20 +53,20 @@ const FALLBACK_FOOD_IMG =
     `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400" fill="none">
       <defs>
         <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#1e1b4b"/>
-          <stop offset="100%" stop-color="#312e81"/>
+          <stop offset="0%" stop-color="#FFF7ED"/>
+          <stop offset="100%" stop-color="#FFEDD5"/>
         </linearGradient>
       </defs>
       <rect width="600" height="400" fill="url(#bg2)"/>
-      <ellipse cx="300" cy="230" rx="160" ry="75" fill="#f8fafc"/>
-      <ellipse cx="300" cy="225" rx="125" ry="55" fill="#f59e0b"/>
-      <circle cx="280" cy="215" r="20" fill="#ef4444"/>
+      <ellipse cx="300" cy="230" rx="160" ry="75" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="4"/>
+      <ellipse cx="300" cy="225" rx="125" ry="55" fill="#F97316"/>
+      <circle cx="280" cy="215" r="20" fill="#EA580C"/>
       <circle cx="320" cy="220" r="22" fill="#10b981"/>
-      <circle cx="300" cy="235" r="18" fill="#3b82f6"/>
-      <path d="M270 140 C270 110, 285 100, 275 70" stroke="#f8fafc" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.7"/>
-      <path d="M300 135 C300 105, 315 95, 305 65" stroke="#f8fafc" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.7"/>
-      <path d="M330 140 C330 110, 345 100, 335 70" stroke="#f8fafc" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.7"/>
-      <text x="300" y="350" font-family="-apple-system, sans-serif" font-size="20" font-weight="bold" fill="#e0e7ff" text-anchor="middle">CAMPUS KITCHEN SPECIAL</text>
+      <circle cx="300" cy="235" r="18" fill="#FDBA74"/>
+      <path d="M270 140 C270 110, 285 100, 275 70" stroke="#F97316" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.7"/>
+      <path d="M300 135 C300 105, 315 95, 305 65" stroke="#F97316" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.7"/>
+      <path d="M330 140 C330 110, 345 100, 335 70" stroke="#F97316" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.7"/>
+      <text x="300" y="350" font-family="-apple-system, sans-serif" font-size="20" font-weight="bold" fill="#1F2937" text-anchor="middle">ORDERLY KITCHEN SPECIAL</text>
     </svg>`
   );
 
@@ -437,12 +437,12 @@ export default function OutletManagerDashboard() {
 
   if (loading && !data) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-[400px] rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-12 text-center shadow-sm">
-        <div className="w-10 h-10 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin mb-4" />
-        <div className="text-base font-semibold text-slate-800 dark:text-slate-200">
+      <div className="flex flex-col items-center justify-center min-h-[400px] rounded-3xl border border-[#E5E7EB] dark:border-slate-800 bg-white dark:bg-slate-900/60 p-12 text-center shadow-sm">
+        <div className="w-10 h-10 border-4 border-[#F97316] border-t-transparent rounded-full animate-spin mb-4" />
+        <div className="text-base font-semibold text-[#1F2937] dark:text-slate-200">
           Loading Outlet Kitchen Operations
         </div>
-        <div className="text-xs text-slate-500 mt-1">
+        <div className="text-xs text-[#6B7280] mt-1">
           Synchronizing queue orders, inventory thresholds, and telemetry...
         </div>
       </div>
@@ -471,14 +471,14 @@ export default function OutletManagerDashboard() {
   if (!outlet) {
     return (
       <div className="space-y-6">
-        <section className="rounded-3xl border border-indigo-200 dark:border-indigo-800 bg-white dark:bg-slate-900 p-8 space-y-6 shadow-sm">
+        <section className="rounded-3xl border border-[#FFEDD5] dark:border-orange-800 bg-white dark:bg-slate-900 p-8 space-y-6 shadow-sm">
           <div className="flex items-center gap-3">
-            <div className="h-10 w-10 rounded-2xl bg-indigo-50 dark:bg-indigo-950/80 flex items-center justify-center text-indigo-600 dark:text-indigo-400">
+            <div className="h-10 w-10 rounded-2xl bg-[#FFF7ED] dark:bg-orange-950/80 flex items-center justify-center text-[#F97316] dark:text-orange-400">
               <Building2 className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-lg font-bold text-slate-900 dark:text-white">Organisation Onboarding</h2>
-              <p className="text-xs text-slate-500">Create your organisation's first canteen kitchen counter to begin operations.</p>
+              <h2 className="text-lg font-bold text-[#1F2937] dark:text-white">Organisation Onboarding</h2>
+              <p className="text-xs text-[#6B7280]">Create your organisation's first canteen kitchen counter to begin operations.</p>
             </div>
           </div>
 
@@ -532,7 +532,7 @@ export default function OutletManagerDashboard() {
             <button
               type="submit"
               disabled={busyId === "create-outlet"}
-              className="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold transition shadow-md shadow-indigo-600/30"
+              className="px-5 py-2.5 rounded-xl bg-[#F97316] hover:bg-[#EA580C] text-white font-bold transition shadow-md shadow-[#F97316]/25"
             >
               {busyId === "create-outlet" ? "Creating..." : "Provision Outlet Counter"}
             </button>
@@ -570,15 +570,15 @@ export default function OutletManagerDashboard() {
       )}
 
       {/* Outlet Header & Operational Controls */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-sm space-y-4">
+      <div className="bg-white dark:bg-slate-900 border border-[#E5E7EB] dark:border-slate-800 rounded-3xl p-6 shadow-sm space-y-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="h-12 w-12 rounded-2xl bg-indigo-50 dark:bg-indigo-950 border border-indigo-200 dark:border-indigo-800 flex items-center justify-center text-indigo-600 dark:text-indigo-400">
+            <div className="h-12 w-12 rounded-2xl bg-[#FFF7ED] dark:bg-orange-950 border border-[#FFEDD5] dark:border-orange-800 flex items-center justify-center text-[#F97316] dark:text-orange-400">
               <Store className="w-6 h-6" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="text-xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+                <h2 className="text-xl font-extrabold text-[#1F2937] dark:text-white tracking-tight">
                   {outlet.name}
                 </h2>
                 {isOrgManager && availableOutlets.length > 1 && (
@@ -586,7 +586,7 @@ export default function OutletManagerDashboard() {
                     aria-label="Switch active outlet"
                     value={outlet.id}
                     onChange={(e) => handleSelectOutlet(e.target.value)}
-                    className="rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 px-3 py-1 text-xs font-semibold text-indigo-600 dark:text-indigo-400"
+                    className="rounded-xl bg-[#FFF7ED] dark:bg-slate-950 border border-[#FFEDD5] dark:border-slate-700 px-3 py-1 text-xs font-semibold text-[#F97316] dark:text-orange-400"
                   >
                     {availableOutlets.map((ao) => (
                       <option key={ao.id} value={ao.id}>
@@ -630,7 +630,7 @@ export default function OutletManagerDashboard() {
               <button
                 type="button"
                 onClick={() => setActiveOrgTool((p) => (p === "menu" ? "" : "menu"))}
-                className="px-3.5 py-2 rounded-2xl bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-700 transition shadow-sm shadow-indigo-600/20 flex items-center gap-1.5"
+                className="px-3.5 py-2 rounded-2xl bg-[#F97316] text-white text-xs font-bold hover:bg-[#EA580C] transition shadow-sm shadow-[#F97316]/20 flex items-center gap-1.5"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>New Dish</span>
@@ -639,7 +639,7 @@ export default function OutletManagerDashboard() {
 
             <Link
               to="/manager/scanner"
-              className="px-3.5 py-2 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-bold hover:opacity-90 transition flex items-center gap-1.5 shadow-sm"
+              className="px-3.5 py-2 rounded-2xl bg-[#1F2937] dark:bg-white text-white dark:text-[#1F2937] text-xs font-bold hover:opacity-90 transition flex items-center gap-1.5 shadow-sm"
             >
               <QrCode className="w-3.5 h-3.5" />
               <span>Counter Scanner</span>
@@ -649,7 +649,7 @@ export default function OutletManagerDashboard() {
 
         {/* Collapsible Tool: Add New Menu Item */}
         {isOrgManager && activeOrgTool === "menu" && (
-          <section className="mt-4 rounded-2xl border border-indigo-200 dark:border-indigo-800 bg-indigo-50/50 dark:bg-indigo-950/30 p-5 space-y-4 animate-in fade-in duration-200">
+          <section className="mt-4 rounded-2xl border border-[#FFEDD5] dark:border-orange-800 bg-[#FFF7ED] dark:bg-orange-950/30 p-5 space-y-4 animate-in fade-in duration-200">
             <div className="flex items-center justify-between">
               <h3 className="text-sm font-bold text-slate-900 dark:text-white">
                 Add New Food Dish to {outlet.name}
@@ -714,17 +714,17 @@ export default function OutletManagerDashboard() {
 
               <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
                 <div className="flex items-center gap-4">
-                  <label className="flex items-center gap-1.5 cursor-pointer text-slate-700 dark:text-slate-300">
+                  <label className="flex items-center gap-1.5 cursor-pointer text-[#1F2937] dark:text-slate-300">
                     <input
                       type="checkbox"
                       checked={menuForm.is_veg}
                       onChange={(e) => setMenuForm({ ...menuForm, is_veg: e.target.checked })}
-                      className="rounded text-indigo-600 focus:ring-indigo-500"
+                      className="rounded text-[#F97316] focus:ring-[#F97316]"
                     />
                     <span>Vegetarian</span>
                   </label>
 
-                  <label className="flex items-center gap-2 cursor-pointer text-indigo-600 dark:text-indigo-400 font-medium">
+                  <label className="flex items-center gap-2 cursor-pointer text-[#F97316] dark:text-orange-400 font-medium">
                     <Camera className="w-4 h-4" />
                     <span>{menuItemImageFile ? menuItemImageFile.name : "Attach Food Photo"}</span>
                     <input
@@ -739,7 +739,7 @@ export default function OutletManagerDashboard() {
                 <button
                   type="submit"
                   disabled={busyId === "add-menu"}
-                  className="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold transition shadow-sm"
+                  className="px-5 py-2 rounded-xl bg-[#F97316] hover:bg-[#EA580C] text-white font-bold transition shadow-sm"
                 >
                   {busyId === "add-menu" ? "Publishing..." : "Add to Live Menu"}
                 </button>
@@ -759,12 +759,12 @@ export default function OutletManagerDashboard() {
           <div className="text-[11px] text-slate-400">Live student requests</div>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 shadow-sm space-y-2">
-          <div className="text-xs font-semibold text-slate-500 dark:text-slate-400">Live Revenue</div>
-          <div className="text-2xl font-black text-indigo-600 dark:text-indigo-400">
+        <div className="bg-white dark:bg-slate-900 border border-[#E5E7EB] dark:border-slate-800 rounded-3xl p-5 shadow-sm space-y-2">
+          <div className="text-xs font-semibold text-[#6B7280] dark:text-slate-400">Live Revenue</div>
+          <div className="text-2xl font-black text-[#F97316] dark:text-orange-400">
             ₹{Number(metrics?.live_revenue || 0).toFixed(2)}
           </div>
-          <div className="text-[11px] text-slate-400">Paid today</div>
+          <div className="text-[11px] text-[#6B7280]">Paid today</div>
         </div>
 
         <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 shadow-sm space-y-2">
@@ -787,15 +787,15 @@ export default function OutletManagerDashboard() {
       </div>
 
       {/* Navigation Tabs: Kitchen Queue vs Menu & Dishes Studio */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-2">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E7EB] dark:border-slate-800 pb-2">
         <div className="flex items-center gap-3">
           <button
             type="button"
             onClick={() => setActiveTab("queue")}
             className={`flex items-center gap-2 px-5 py-2.5 rounded-2xl text-xs font-bold transition ${
               activeTab === "queue"
-                ? "bg-indigo-600 text-white shadow-md shadow-indigo-600/25"
-                : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+                ? "bg-[#F97316] text-white shadow-md shadow-[#F97316]/25"
+                : "text-[#6B7280] dark:text-slate-400 hover:text-[#1F2937] hover:bg-[#FFEDD5]/50 dark:hover:text-white"
             }`}
           >
             <ChefHat className="w-4 h-4" />
@@ -807,8 +807,8 @@ export default function OutletManagerDashboard() {
             onClick={() => setActiveTab("menu")}
             className={`flex items-center gap-2 px-5 py-2.5 rounded-2xl text-xs font-bold transition ${
               activeTab === "menu"
-                ? "bg-indigo-600 text-white shadow-md shadow-indigo-600/25"
-                : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+                ? "bg-[#F97316] text-white shadow-md shadow-[#F97316]/25"
+                : "text-[#6B7280] dark:text-slate-400 hover:text-[#1F2937] hover:bg-[#FFEDD5]/50 dark:hover:text-white"
             }`}
           >
             <UtensilsCrossed className="w-4 h-4" />
@@ -861,7 +861,7 @@ export default function OutletManagerDashboard() {
                                 ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300"
                                 : ord.order_status === "PREPARING"
                                   ? "bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300"
-                                  : "bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300"
+                                  : "bg-[#FFEDD5] text-[#EA580C] dark:bg-orange-950 dark:text-orange-300"
                         }`}
                       >
                         {ord.order_status}
@@ -878,9 +878,9 @@ export default function OutletManagerDashboard() {
                     </div>
                   </div>
 
-                  <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
-                    <span className="text-slate-500">
-                      Slot: <strong className="text-slate-700 dark:text-slate-300">{ord.scheduled_slot}</strong>
+                  <div className="pt-3 border-t border-[#E5E7EB] dark:border-slate-800 flex items-center justify-between text-xs">
+                    <span className="text-[#6B7280]">
+                      Slot: <strong className="text-[#1F2937] dark:text-slate-300">{ord.scheduled_slot}</strong>
                     </span>
 
                     <div className="flex items-center gap-2">
@@ -889,7 +889,7 @@ export default function OutletManagerDashboard() {
                           type="button"
                           disabled={busyId === `prep-${ord.id}`}
                           onClick={() => handlePrepare(ord.id, ord.order_code)}
-                          className="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold transition shadow-sm"
+                          className="px-3 py-1.5 rounded-xl bg-[#F97316] hover:bg-[#EA580C] text-white font-bold transition shadow-sm"
                         >
                           {busyId === `prep-${ord.id}` ? "Updating..." : "Mark Preparing"}
                         </button>
@@ -945,8 +945,8 @@ export default function OutletManagerDashboard() {
                   onClick={() => setMenuFilterCategory(cat)}
                   className={`px-3 py-1.5 rounded-lg text-xs font-medium transition ${
                     menuFilterCategory === cat
-                      ? "bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm font-semibold"
-                      : "text-slate-600 dark:text-slate-400 hover:text-slate-900"
+                      ? "bg-white dark:bg-slate-900 text-[#F97316] dark:text-orange-400 shadow-sm font-semibold"
+                      : "text-[#6B7280] dark:text-slate-400 hover:text-[#1F2937]"
                   }`}
                 >
                   {cat}
@@ -992,9 +992,9 @@ export default function OutletManagerDashboard() {
                   <button
                     type="button"
                     onClick={() => handleOpenEditItem(item)}
-                    className="absolute bottom-3 right-3 px-3 py-1.5 rounded-xl bg-white/90 dark:bg-slate-900/90 hover:bg-white text-slate-800 dark:text-slate-100 backdrop-blur text-xs font-bold shadow-md flex items-center gap-1.5 transition"
+                    className="absolute bottom-3 right-3 px-3 py-1.5 rounded-xl bg-white/95 dark:bg-slate-900/90 hover:bg-[#FFF7ED] text-[#1F2937] dark:text-slate-100 backdrop-blur text-xs font-bold shadow-md flex items-center gap-1.5 transition"
                   >
-                    <Edit3 className="w-3.5 h-3.5 text-indigo-600" />
+                    <Edit3 className="w-3.5 h-3.5 text-[#F97316]" />
                     <span>Edit Dish & Photo</span>
                   </button>
                 </div>
@@ -1003,8 +1003,8 @@ export default function OutletManagerDashboard() {
                 <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
                   <div>
                     <div className="flex items-baseline justify-between gap-2">
-                      <h4 className="font-bold text-base text-slate-900 dark:text-white">{item.name}</h4>
-                      <span className="text-base font-extrabold text-indigo-600 dark:text-indigo-400">
+                      <h4 className="font-bold text-base text-[#1F2937] dark:text-white">{item.name}</h4>
+                      <span className="text-base font-extrabold text-[#F97316] dark:text-orange-400">
                         ₹{item.price.toFixed(2)}
                       </span>
                     </div>
@@ -1049,7 +1049,7 @@ export default function OutletManagerDashboard() {
                         type="button"
                         disabled={busyId === `stock-${item.id}`}
                         onClick={() => handleStockChange(item, item.stock_qty + 10)}
-                        className="px-2 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 text-indigo-600 text-[11px] font-bold hover:bg-indigo-100"
+                        className="px-2 py-1 rounded-lg bg-[#FFF7ED] dark:bg-orange-950/60 border border-[#FFEDD5] text-[#EA580C] text-[11px] font-bold hover:bg-[#FFEDD5]"
                         title="Add 10 units"
                       >
                         +10
@@ -1104,7 +1104,7 @@ export default function OutletManagerDashboard() {
                 </div>
 
                 <div className="space-y-2">
-                  <label className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer transition shadow-sm">
+                  <label className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#F97316] hover:bg-[#EA580C] text-white text-xs font-bold cursor-pointer transition shadow-sm">
                     <Upload className="w-3.5 h-3.5" />
                     <span>Upload New Photo</span>
                     <input
@@ -1191,39 +1191,39 @@ export default function OutletManagerDashboard() {
               </div>
 
               <div className="flex items-center gap-6 pt-1">
-                <label className="flex items-center gap-2 cursor-pointer font-medium text-slate-700 dark:text-slate-300">
+                <label className="flex items-center gap-2 cursor-pointer font-medium text-[#1F2937] dark:text-slate-300">
                   <input
                     type="checkbox"
                     checked={editForm.is_veg}
                     onChange={(e) => setEditForm({ ...editForm, is_veg: e.target.checked })}
-                    className="rounded text-indigo-600 focus:ring-indigo-500"
+                    className="rounded text-[#F97316] focus:ring-[#F97316]"
                   />
                   <span>Vegetarian Dish</span>
                 </label>
 
-                <label className="flex items-center gap-2 cursor-pointer font-medium text-slate-700 dark:text-slate-300">
+                <label className="flex items-center gap-2 cursor-pointer font-medium text-[#1F2937] dark:text-slate-300">
                   <input
                     type="checkbox"
                     checked={editForm.is_available}
                     onChange={(e) => setEditForm({ ...editForm, is_available: e.target.checked })}
-                    className="rounded text-indigo-600 focus:ring-indigo-500"
+                    className="rounded text-[#F97316] focus:ring-[#F97316]"
                   />
                   <span>Available on Menu</span>
                 </label>
               </div>
 
-              <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-100 dark:border-slate-800">
+              <div className="flex items-center justify-end gap-3 pt-3 border-t border-[#E5E7EB] dark:border-slate-800">
                 <button
                   type="button"
                   onClick={() => setEditingItem(null)}
-                  className="px-4 py-2 rounded-xl text-slate-600 dark:text-slate-400 font-semibold hover:bg-slate-100"
+                  className="px-4 py-2 rounded-xl text-[#6B7280] dark:text-slate-400 font-semibold hover:bg-[#FFF7ED]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={busyId === `save-item-${editingItem.id}`}
-                  className="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold transition shadow-sm"
+                  className="px-5 py-2.5 rounded-xl bg-[#F97316] hover:bg-[#EA580C] text-white font-bold transition shadow-sm"
                 >
                   {busyId === `save-item-${editingItem.id}` ? "Saving Changes..." : "Save Details"}
                 </button>
@@ -1236,10 +1236,10 @@ export default function OutletManagerDashboard() {
       {/* AI Recommendations + Customer Reviews + Security Logs */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Recommendations Column */}
-        <section className="lg:col-span-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-sm space-y-4">
-          <div className="flex items-center gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
-            <Bot className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
-            <h3 className="font-bold text-slate-900 dark:text-white">AI Autonomous Recommendations</h3>
+        <section className="lg:col-span-6 bg-white dark:bg-slate-900 border border-[#E5E7EB] dark:border-slate-800 rounded-3xl p-6 shadow-sm space-y-4">
+          <div className="flex items-center gap-2 pb-3 border-b border-[#E5E7EB] dark:border-slate-800">
+            <Bot className="w-5 h-5 text-[#F97316] dark:text-orange-400" />
+            <h3 className="font-bold text-[#1F2937] dark:text-white">AI Autonomous Recommendations</h3>
           </div>
 
           {recommendations.length === 0 ? (

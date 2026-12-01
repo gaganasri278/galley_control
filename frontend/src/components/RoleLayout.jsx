@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import {
   Activity,
-  ChefHat,
   ChevronDown,
   LayoutDashboard,
   LogOut,
@@ -21,6 +20,7 @@ import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { fetchHealth, resetDemoData } from "../api/client";
 import { getRoleLabel, useAuth } from "../context/AuthContext";
 import { useTheme } from "../context/ThemeContext";
+import OrderlyLogo, { OrderlyMark } from "./OrderlyLogo";
 
 const NAV_BY_ROLE = {
   student: [
@@ -103,19 +103,17 @@ export default function RoleLayout() {
   const navItems = NAV_BY_ROLE[user?.role] || [];
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#0b0f19] text-slate-900 dark:text-slate-100 flex flex-col md:flex-row transition-colors duration-200">
+    <div className="min-h-screen bg-white dark:bg-slate-900 text-[#1F2937] dark:text-slate-100 flex flex-col md:flex-row transition-colors duration-200">
       {/* Mobile Top Header */}
-      <div className="md:hidden flex items-center justify-between px-4 py-3 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 sticky top-0 z-30">
+      <div className="md:hidden flex items-center justify-between px-4 py-3 bg-white dark:bg-slate-900 border-b border-[#E5E7EB] dark:border-slate-800 sticky top-0 z-30">
         <div className="flex items-center gap-2.5">
-          <div className="h-9 w-9 rounded-xl bg-indigo-600 flex items-center justify-center text-white shadow-sm">
-            <ChefHat className="w-5 h-5" />
-          </div>
+          <OrderlyMark className="h-9 w-9 rounded-xl" iconClassName="h-5 w-5" />
           <div>
-            <div className="text-sm font-bold tracking-tight leading-none text-slate-900 dark:text-white">
-              GALLEY<span className="text-indigo-600 dark:text-indigo-400">CONTROL</span>
+            <div className="text-sm font-extrabold tracking-tight leading-none text-[#1F2937] dark:text-white">
+              Order<span className="text-[#F97316]">ly</span>
             </div>
-            <div className="text-[10px] text-slate-500 dark:text-slate-400 truncate max-w-[160px]">
-              {user?.organisation_name || "Campus Canteen"}
+            <div className="text-[10px] text-[#6B7280] dark:text-slate-400 truncate max-w-[160px]">
+              {user?.organisation_name || "Digital Ordering & Canteen"}
             </div>
           </div>
         </div>
@@ -123,15 +121,15 @@ export default function RoleLayout() {
           <button
             type="button"
             onClick={toggleTheme}
-            className="p-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+            className="p-2 rounded-lg text-[#6B7280] dark:text-slate-400 hover:bg-[#FFEDD5] dark:hover:bg-slate-800 transition"
             title="Toggle theme"
           >
-            {theme === "dark" ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-slate-600" />}
+            {theme === "dark" ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-[#1F2937]" />}
           </button>
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+            className="p-2 rounded-lg text-[#6B7280] dark:text-slate-400 hover:bg-[#FFEDD5] dark:hover:bg-slate-800 transition"
             aria-label="Toggle menu"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -142,25 +140,20 @@ export default function RoleLayout() {
       {/* Mobile Navigation Drawer */}
       {mobileMenuOpen && (
         <div className="md:hidden fixed inset-0 z-40 bg-black/50 backdrop-blur-sm flex flex-col">
-          <div className="w-4/5 max-w-xs bg-white dark:bg-slate-900 h-full p-5 flex flex-col shadow-2xl border-r border-slate-200 dark:border-slate-800 animate-in slide-in-from-left duration-200">
-            <div className="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800">
-              <div className="flex items-center gap-2">
-                <div className="h-8 w-8 rounded-lg bg-indigo-600 flex items-center justify-center text-white font-bold">
-                  GC
-                </div>
-                <div className="font-bold text-sm tracking-tight">Galley Control</div>
-              </div>
+          <div className="w-4/5 max-w-xs bg-white dark:bg-slate-900 h-full p-5 flex flex-col shadow-2xl border-r border-[#E5E7EB] dark:border-slate-800 animate-in slide-in-from-left duration-200">
+            <div className="flex items-center justify-between pb-4 border-b border-[#E5E7EB] dark:border-slate-800">
+              <OrderlyLogo size="sm" />
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(false)}
-                className="p-1 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
+                className="p-1 rounded-lg text-[#6B7280] hover:bg-[#FFEDD5] dark:hover:bg-slate-800"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             <div className="py-4">
-              <div className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2 px-3">
+              <div className="text-xs font-semibold uppercase tracking-wider text-[#6B7280] mb-2 px-3">
                 Navigation
               </div>
               <nav className="space-y-1">
@@ -172,8 +165,8 @@ export default function RoleLayout() {
                     className={({ isActive }) =>
                       `flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition ${
                         isActive
-                          ? "bg-indigo-600 text-white shadow-sm"
-                          : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
+                          ? "bg-[#F97316] text-white shadow-sm"
+                          : "text-[#1F2937] dark:text-slate-300 hover:bg-[#FFEDD5] dark:hover:bg-slate-800"
                       }`
                     }
                   >
@@ -184,12 +177,12 @@ export default function RoleLayout() {
               </nav>
             </div>
 
-            <div className="mt-auto pt-4 border-t border-slate-200 dark:border-slate-800 space-y-3">
-              <div className="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800/60">
-                <div className="text-xs font-medium text-slate-900 dark:text-white truncate">
+            <div className="mt-auto pt-4 border-t border-[#E5E7EB] dark:border-slate-800 space-y-3">
+              <div className="px-3 py-2 rounded-xl bg-[#FFF7ED] dark:bg-slate-800/60 border border-[#FFEDD5] dark:border-slate-800">
+                <div className="text-xs font-medium text-[#1F2937] dark:text-white truncate">
                   {user?.full_name}
                 </div>
-                <div className="text-[11px] text-slate-500 dark:text-slate-400">
+                <div className="text-[11px] text-[#6B7280] dark:text-slate-400">
                   {user?.role === "outlet_manager"
                     ? user?.is_org_manager
                       ? "Org Manager"
@@ -214,31 +207,29 @@ export default function RoleLayout() {
       )}
 
       {/* Desktop SaaS Sidebar */}
-      <aside className="hidden md:flex flex-col w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 shrink-0 select-none">
+      <aside className="hidden md:flex flex-col w-64 bg-white dark:bg-slate-900 border-r border-[#E5E7EB] dark:border-slate-800 shrink-0 select-none">
         {/* Brand Header */}
-        <div className="p-5 border-b border-slate-200 dark:border-slate-800">
+        <div className="p-5 border-b border-[#E5E7EB] dark:border-slate-800">
           <div className="flex items-center gap-3">
-            <div className="h-10 w-10 rounded-xl bg-gradient-to-tr from-indigo-700 to-indigo-500 flex items-center justify-center text-white shadow-md shadow-indigo-500/20">
-              <ChefHat className="w-5 h-5" />
-            </div>
-            <div>
-              <div className="text-base font-extrabold tracking-tight text-slate-900 dark:text-white leading-none">
-                GALLEY<span className="text-indigo-600 dark:text-indigo-400"> CONTROL</span>
+            <OrderlyMark className="h-10 w-10 rounded-xl" iconClassName="h-6 w-6" />
+            <div className="min-w-0">
+              <div className="text-lg font-extrabold tracking-tight text-[#1F2937] dark:text-white leading-none">
+                Order<span className="text-[#F97316]">ly</span>
               </div>
-              <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400 mt-1 flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 inline-block animate-pulse" />
-                <span className="truncate max-w-[130px]">{user?.organisation_name || "Campus Network"}</span>
+              <div className="text-[11px] font-medium text-[#6B7280] dark:text-slate-400 mt-1 flex items-center gap-1.5">
+                <span className="w-2 h-2 rounded-full bg-emerald-500 inline-block animate-pulse shrink-0" />
+                <span className="truncate max-w-[140px]">{user?.organisation_name || "Campus Network"}</span>
               </div>
             </div>
           </div>
         </div>
 
         {/* Tenant/Org Context Banner */}
-        <div className="px-5 py-3 bg-slate-50 dark:bg-slate-950/40 border-b border-slate-200 dark:border-slate-800/80">
-          <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+        <div className="px-5 py-3 bg-[#FFF7ED] dark:bg-slate-950/40 border-b border-[#E5E7EB] dark:border-slate-800/80">
+          <div className="text-[10px] font-semibold uppercase tracking-wider text-[#EA580C] dark:text-orange-400">
             Active Workspace
           </div>
-          <div className="text-xs font-medium text-slate-700 dark:text-slate-300 truncate mt-0.5">
+          <div className="text-xs font-semibold text-[#1F2937] dark:text-slate-200 truncate mt-0.5">
             {user?.role === "admin"
               ? "Multi-Tenant Platform"
               : user?.outlet_name
@@ -249,7 +240,7 @@ export default function RoleLayout() {
 
         {/* Navigation Menu */}
         <div className="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
-          <div className="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+          <div className="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-[#6B7280] dark:text-slate-500">
             Workspace
           </div>
           {navItems.map(({ to, label, icon: Icon, end }) => (
@@ -260,8 +251,8 @@ export default function RoleLayout() {
               className={({ isActive }) =>
                 `flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition duration-150 ${
                   isActive
-                    ? "bg-indigo-600 text-white shadow-sm shadow-indigo-600/30"
-                    : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/60"
+                    ? "bg-[#F97316] text-white shadow-sm shadow-orange-500/25"
+                    : "text-[#1F2937] dark:text-slate-300 hover:bg-[#FFEDD5] hover:text-[#1F2937] dark:hover:bg-slate-800/60"
                 }`
               }
             >
@@ -272,20 +263,20 @@ export default function RoleLayout() {
         </div>
 
         {/* Bottom System & User Section */}
-        <div className="p-4 border-t border-slate-200 dark:border-slate-800 space-y-3">
+        <div className="p-4 border-t border-[#E5E7EB] dark:border-slate-800 space-y-3">
           {/* Health & LLM Status Indicator */}
-          <div className="flex items-center justify-between text-xs px-2 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/50">
-            <div className="flex items-center gap-1.5 text-slate-600 dark:text-slate-300">
+          <div className="flex items-center justify-between text-xs px-2.5 py-2 rounded-xl bg-[#FFF7ED] dark:bg-slate-800/50 border border-[#FFEDD5] dark:border-slate-800">
+            <div className="flex items-center gap-1.5 text-[#1F2937] dark:text-slate-300 font-medium">
               <Activity className="w-3.5 h-3.5 text-emerald-500" />
               <span>{health?.status === "ok" ? "System Ready" : "Connecting..."}</span>
             </div>
             {health?.llm_mode === "hosted_llm" ? (
-              <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/60 px-1.5 py-0.5 rounded border border-indigo-200 dark:border-indigo-800">
-                <Sparkles className="w-2.5 h-2.5" />
+              <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-[#EA580C] dark:text-orange-300 bg-white dark:bg-orange-950/60 px-1.5 py-0.5 rounded border border-[#FFEDD5] dark:border-orange-800">
+                <Sparkles className="w-2.5 h-2.5 text-[#F97316]" />
                 Gemini
               </span>
             ) : (
-              <span className="text-[10px] text-slate-400 font-mono">
+              <span className="text-[10px] text-[#6B7280] font-mono">
                 {health?.database_dialect === "postgresql" ? "Postgres" : "Rule AI"}
               </span>
             )}
@@ -295,26 +286,26 @@ export default function RoleLayout() {
           <button
             type="button"
             onClick={toggleTheme}
-            className="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+            className="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium text-[#1F2937] dark:text-slate-300 hover:bg-[#FFEDD5] dark:hover:bg-slate-800 transition"
           >
             <span className="flex items-center gap-2">
-              {theme === "dark" ? <Moon className="w-4 h-4 text-indigo-400" /> : <Sun className="w-4 h-4 text-amber-500" />}
+              {theme === "dark" ? <Moon className="w-4 h-4 text-[#F97316]" /> : <Sun className="w-4 h-4 text-[#F97316]" />}
               <span>{theme === "dark" ? "Dark Theme" : "Light Theme"}</span>
             </span>
-            <span className="text-[10px] uppercase font-semibold tracking-wider text-slate-400">Toggle</span>
+            <span className="text-[10px] uppercase font-semibold tracking-wider text-[#6B7280]">Toggle</span>
           </button>
 
           {/* User Profile Card & Logout */}
-          <div className="flex items-center justify-between pt-2 border-t border-slate-200 dark:border-slate-800">
+          <div className="flex items-center justify-between pt-2 border-t border-[#E5E7EB] dark:border-slate-800">
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="h-8 w-8 rounded-full bg-indigo-100 dark:bg-indigo-950 border border-indigo-200 dark:border-indigo-800 flex items-center justify-center text-xs font-bold text-indigo-700 dark:text-indigo-300 shrink-0">
+              <div className="h-8 w-8 rounded-full bg-[#FFEDD5] dark:bg-orange-950 border border-orange-200 dark:border-orange-800 flex items-center justify-center text-xs font-bold text-[#EA580C] dark:text-orange-300 shrink-0">
                 {user?.full_name?.charAt(0) || "U"}
               </div>
               <div className="min-w-0">
-                <div className="text-xs font-semibold text-slate-900 dark:text-white truncate">
+                <div className="text-xs font-semibold text-[#1F2937] dark:text-white truncate">
                   {user?.full_name}
                 </div>
-                <div className="text-[10px] text-slate-500 dark:text-slate-400 truncate">
+                <div className="text-[10px] text-[#6B7280] dark:text-slate-400 truncate">
                   {user?.role === "outlet_manager"
                     ? user?.is_org_manager
                       ? "Org Manager"
@@ -328,7 +319,7 @@ export default function RoleLayout() {
             <button
               type="button"
               onClick={handleLogout}
-              className="p-1.5 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition"
+              className="p-1.5 rounded-lg text-[#6B7280] hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition"
               title="Logout"
             >
               <LogOut className="w-4 h-4" />
@@ -338,16 +329,16 @@ export default function RoleLayout() {
       </aside>
 
       {/* Main Content Area */}
-      <div className="flex-1 flex flex-col min-w-0 overflow-y-auto">
+      <div className="flex-1 flex flex-col min-w-0 overflow-y-auto bg-[#FFF7ED]/35 dark:bg-slate-950">
         {/* Top bar for desktop */}
-        <header className="hidden md:flex items-center justify-between px-8 py-3.5 bg-white dark:bg-slate-900/60 border-b border-slate-200 dark:border-slate-800/80 backdrop-blur sticky top-0 z-10">
+        <header className="hidden md:flex items-center justify-between px-8 py-3.5 bg-white/95 dark:bg-slate-900/80 border-b border-[#E5E7EB] dark:border-slate-800/80 backdrop-blur sticky top-0 z-10">
           <div className="flex items-center gap-3 text-sm">
-            <span className="font-semibold text-slate-800 dark:text-slate-200">
-              {navItems.find((item) => item.to === location.pathname)?.label || "Galley Control Console"}
+            <span className="font-semibold text-[#1F2937] dark:text-slate-200">
+              {navItems.find((item) => item.to === location.pathname)?.label || "Orderly Console"}
             </span>
-            <span className="text-slate-300 dark:text-slate-700">•</span>
-            <span className="text-xs text-slate-500 dark:text-slate-400">
-              {user?.organisation_name || "Enterprise"}
+            <span className="text-[#E5E7EB] dark:text-slate-700">•</span>
+            <span className="text-xs text-[#6B7280] dark:text-slate-400">
+              {user?.organisation_name || "Digital Ordering & Canteen Management Platform"}
             </span>
           </div>
 
@@ -357,17 +348,17 @@ export default function RoleLayout() {
                 type="button"
                 onClick={handleResetDemo}
                 disabled={resetting}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 shadow-sm transition"
-                title="Reset SQLite back to clean seeded demo data (Development Only)"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-[#E5E7EB] dark:border-slate-700 bg-white dark:bg-slate-800 text-[#1F2937] dark:text-slate-300 hover:bg-[#FFEDD5] dark:hover:bg-slate-700 shadow-sm transition"
+                title="Reset database back to clean seeded demo data (Development Only)"
               >
-                <RotateCcw className="w-3.5 h-3.5" />
+                <RotateCcw className="w-3.5 h-3.5 text-[#F97316]" />
                 <span>{resetting ? "Resetting..." : "Reset Demo"}</span>
               </button>
             )}
 
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300">
-              <span className="w-2 h-2 rounded-full bg-emerald-500" />
-              <span>{user?.organisation_name || "Live System"}</span>
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-[#FFF7ED] dark:bg-slate-800 border border-[#FFEDD5] dark:border-slate-700 text-[#1F2937] dark:text-slate-300">
+              <span className="w-2 h-2 rounded-full bg-[#F97316]" />
+              <span>{user?.organisation_name || "Orderly Live"}</span>
             </div>
           </div>
         </header>

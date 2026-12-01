@@ -151,7 +151,7 @@ def test_full_smtp_email_delivery_and_password_reset(client, smtp_server, monkey
 
     from email.header import decode_header, make_header
     decoded_subject = str(make_header(decode_header(parsed_msg["Subject"])))
-    assert "Galley Control" in decoded_subject and "Reset Your Password" in decoded_subject
+    assert "Orderly" in decoded_subject and "Reset Your Password" in decoded_subject
     assert parsed_msg["From"] == "security@galleycontrol.edu"
     assert "student@galley.edu" in parsed_msg["To"]
 

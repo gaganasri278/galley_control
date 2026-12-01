@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
-import { Building2, ChefHat, Lock, Mail, User, UserPlus } from "lucide-react";
+import { Building2, Lock, Mail, User, UserPlus } from "lucide-react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
 import { fetchPublicOrganisations } from "../api/client";
+import OrderlyLogo from "../components/OrderlyLogo";
 import { getDefaultRouteForRole, useAuth } from "../context/AuthContext";
 
 export default function RegisterPage() {
@@ -76,18 +77,16 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="min-h-screen bg-navy-950 text-slate-100 flex items-center justify-center p-4 sm:p-6">
-      <div className="max-w-md w-full rounded-2xl border border-slate-800 bg-navy-900/90 p-6 sm:p-8 space-y-5">
-        <div className="flex items-center gap-3">
-          <div className="h-10 w-10 rounded-xl bg-cyan-500/15 border border-cyan-400/40 flex items-center justify-center text-cyan-300">
-            <ChefHat className="w-5 h-5" />
-          </div>
+    <div className="min-h-screen bg-gradient-to-b from-[#FFF7ED] via-white to-white dark:bg-[#0b0f19] text-[#1F2937] dark:text-slate-100 flex items-center justify-center p-4 sm:p-6">
+      <div className="max-w-md w-full rounded-3xl border border-[#E5E7EB] dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm space-y-5">
+        <div className="space-y-3">
+          <OrderlyLogo size="md" subtitle="Student Registration" />
           <div>
-            <h1 className="text-lg font-bold text-white">
+            <h1 className="text-lg font-bold text-[#1F2937] dark:text-white">
               Create Student Account
             </h1>
-            <p className="text-xs text-slate-400">
-              Public sign-up creates a Student profile; Manager & Admin roles require Administrator provisioning.
+            <p className="text-xs text-[#6B7280] dark:text-slate-400">
+              Public sign-up creates a Student profile on Orderly; Manager & Admin roles require Administrator provisioning.
             </p>
           </div>
         </div>
@@ -95,7 +94,7 @@ export default function RegisterPage() {
         {error && (
           <div
             role="alert"
-            className="rounded-xl border border-rose-500/50 bg-rose-950/40 px-4 py-3 text-xs text-rose-200"
+            className="rounded-xl border border-rose-300 dark:border-rose-500/50 bg-rose-50 dark:bg-rose-950/40 px-4 py-3 text-xs text-rose-800 dark:text-rose-200"
           >
             {error}
           </div>
@@ -103,17 +102,17 @@ export default function RegisterPage() {
 
         <form onSubmit={handleSubmit} className="space-y-3.5 text-xs">
           <div className="space-y-1">
-            <label className="block font-medium text-slate-300">
+            <label className="block font-semibold text-[#1F2937] dark:text-slate-300">
               Campus / College Organisation *
             </label>
             <div className="relative">
-              <Building2 className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+              <Building2 className="w-4 h-4 text-[#6B7280] absolute left-3 top-1/2 -translate-y-1/2" />
               <select
                 required
                 disabled={orgLoading || organisations.length === 0}
                 value={organisationId}
                 onChange={(e) => setOrganisationId(e.target.value)}
-                className="w-full rounded-xl bg-navy-950 border border-slate-700 pl-9 pr-3 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400"
+                className="w-full rounded-xl bg-[#FFF7ED]/50 dark:bg-slate-950 border border-[#E5E7EB] dark:border-slate-700 pl-9 pr-3 py-2.5 text-sm text-[#1F2937] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#F97316]"
               >
                 {organisations.length === 0 ? (
                   <option value="">
@@ -132,9 +131,9 @@ export default function RegisterPage() {
           </div>
 
           <div className="space-y-1">
-            <label className="block font-medium text-slate-300">Full Name</label>
+            <label className="block font-semibold text-[#1F2937] dark:text-slate-300">Full Name</label>
             <div className="relative">
-              <User className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+              <User className="w-4 h-4 text-[#6B7280] absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 required
@@ -142,17 +141,17 @@ export default function RegisterPage() {
                 placeholder="e.g. Priya Nair"
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
-                className="w-full rounded-xl bg-navy-950 border border-slate-700 pl-9 pr-3 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400"
+                className="w-full rounded-xl bg-[#FFF7ED]/50 dark:bg-slate-950 border border-[#E5E7EB] dark:border-slate-700 pl-9 pr-3 py-2.5 text-sm text-[#1F2937] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#F97316]"
               />
             </div>
           </div>
 
           <div className="space-y-1">
-            <label className="block font-medium text-slate-300">
+            <label className="block font-semibold text-[#1F2937] dark:text-slate-300">
               Username (letters, numbers, underscores)
             </label>
             <div className="relative">
-              <User className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+              <User className="w-4 h-4 text-[#6B7280] absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 required
@@ -161,32 +160,32 @@ export default function RegisterPage() {
                 placeholder="priya_nair"
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
-                className="w-full rounded-xl bg-navy-950 border border-slate-700 pl-9 pr-3 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400"
+                className="w-full rounded-xl bg-[#FFF7ED]/50 dark:bg-slate-950 border border-[#E5E7EB] dark:border-slate-700 pl-9 pr-3 py-2.5 text-sm text-[#1F2937] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#F97316]"
               />
             </div>
           </div>
 
           <div className="space-y-1">
-            <label className="block font-medium text-slate-300">Email Address</label>
+            <label className="block font-semibold text-[#1F2937] dark:text-slate-300">Email Address</label>
             <div className="relative">
-              <Mail className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+              <Mail className="w-4 h-4 text-[#6B7280] absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="email"
                 required
                 placeholder="priya@campus.edu"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full rounded-xl bg-navy-950 border border-slate-700 pl-9 pr-3 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400"
+                className="w-full rounded-xl bg-[#FFF7ED]/50 dark:bg-slate-950 border border-[#E5E7EB] dark:border-slate-700 pl-9 pr-3 py-2.5 text-sm text-[#1F2937] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#F97316]"
               />
             </div>
           </div>
 
           <div className="space-y-1">
-            <label className="block font-medium text-slate-300">
+            <label className="block font-semibold text-[#1F2937] dark:text-slate-300">
               Password (min 8 chars, letters + digits)
             </label>
             <div className="relative">
-              <Lock className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+              <Lock className="w-4 h-4 text-[#6B7280] absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="password"
                 required
@@ -194,15 +193,15 @@ export default function RegisterPage() {
                 placeholder="At least 8 characters"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full rounded-xl bg-navy-950 border border-slate-700 pl-9 pr-3 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400"
+                className="w-full rounded-xl bg-[#FFF7ED]/50 dark:bg-slate-950 border border-[#E5E7EB] dark:border-slate-700 pl-9 pr-3 py-2.5 text-sm text-[#1F2937] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#F97316]"
               />
             </div>
           </div>
 
           <div className="space-y-1">
-            <label className="block font-medium text-slate-300">Confirm Password</label>
+            <label className="block font-semibold text-[#1F2937] dark:text-slate-300">Confirm Password</label>
             <div className="relative">
-              <Lock className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+              <Lock className="w-4 h-4 text-[#6B7280] absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="password"
                 required
@@ -210,7 +209,7 @@ export default function RegisterPage() {
                 placeholder="Repeat password"
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
-                className="w-full rounded-xl bg-navy-950 border border-slate-700 pl-9 pr-3 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400"
+                className="w-full rounded-xl bg-[#FFF7ED]/50 dark:bg-slate-950 border border-[#E5E7EB] dark:border-slate-700 pl-9 pr-3 py-2.5 text-sm text-[#1F2937] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#F97316]"
               />
             </div>
           </div>
@@ -218,23 +217,23 @@ export default function RegisterPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full py-2.5 rounded-xl bg-cyan-500 text-navy-950 font-bold text-sm hover:bg-cyan-400 disabled:opacity-50 inline-flex items-center justify-center gap-2"
+            className="w-full py-2.5 rounded-xl bg-[#F97316] text-white font-bold text-sm hover:bg-[#EA580C] disabled:opacity-50 inline-flex items-center justify-center gap-2 shadow-md shadow-orange-500/20 transition"
           >
             <UserPlus className="w-4 h-4" />
             {submitting ? "Creating Account..." : "Register & Sign In"}
           </button>
         </form>
 
-        <div className="text-center text-xs text-slate-400 pt-2 border-t border-slate-800 space-y-1.5">
+        <div className="text-center text-xs text-[#6B7280] pt-3 border-t border-[#E5E7EB] dark:border-slate-800 space-y-1.5">
           <div>
             Already registered?{" "}
-            <Link to="/login" className="text-cyan-300 hover:text-cyan-200 font-semibold">
+            <Link to="/login" className="text-[#F97316] hover:text-[#EA580C] font-semibold">
               Sign in here
             </Link>
           </div>
           <div>
             Onboarding a new campus canteen network?{" "}
-            <Link to="/register-org" className="text-emerald-300 hover:text-emerald-200 font-semibold">
+            <Link to="/register-org" className="text-[#EA580C] hover:underline font-semibold">
               Register Your Organisation
             </Link>
           </div>

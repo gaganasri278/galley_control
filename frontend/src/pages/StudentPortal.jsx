@@ -43,20 +43,20 @@ const FALLBACK_FOOD_IMG =
     `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400" fill="none">
       <defs>
         <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#1e1b4b"/>
-          <stop offset="100%" stop-color="#312e81"/>
+          <stop offset="0%" stop-color="#FFF7ED"/>
+          <stop offset="100%" stop-color="#FFEDD5"/>
         </linearGradient>
       </defs>
       <rect width="600" height="400" fill="url(#bg)"/>
-      <ellipse cx="300" cy="230" rx="160" ry="75" fill="#f8fafc"/>
-      <ellipse cx="300" cy="225" rx="125" ry="55" fill="#f59e0b"/>
-      <circle cx="280" cy="215" r="20" fill="#ef4444"/>
+      <ellipse cx="300" cy="230" rx="160" ry="75" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="4"/>
+      <ellipse cx="300" cy="225" rx="125" ry="55" fill="#F97316"/>
+      <circle cx="280" cy="215" r="20" fill="#EA580C"/>
       <circle cx="320" cy="220" r="22" fill="#10b981"/>
-      <circle cx="300" cy="235" r="18" fill="#3b82f6"/>
-      <path d="M270 140 C270 110, 285 100, 275 70" stroke="#f8fafc" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.7"/>
-      <path d="M300 135 C300 105, 315 95, 305 65" stroke="#f8fafc" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.7"/>
-      <path d="M330 140 C330 110, 345 100, 335 70" stroke="#f8fafc" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.7"/>
-      <text x="300" y="350" font-family="-apple-system, sans-serif" font-size="20" font-weight="bold" fill="#e0e7ff" text-anchor="middle">CAMPUS KITCHEN SPECIAL</text>
+      <circle cx="300" cy="235" r="18" fill="#FDBA74"/>
+      <path d="M270 140 C270 110, 285 100, 275 70" stroke="#F97316" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.7"/>
+      <path d="M300 135 C300 105, 315 95, 305 65" stroke="#F97316" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.7"/>
+      <path d="M330 140 C330 110, 345 100, 335 70" stroke="#F97316" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.7"/>
+      <text x="300" y="350" font-family="-apple-system, sans-serif" font-size="20" font-weight="bold" fill="#1F2937" text-anchor="middle">ORDERLY KITCHEN SPECIAL</text>
     </svg>`
   );
 
@@ -342,12 +342,12 @@ export default function StudentPortal() {
 
   if (pageLoading) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-[400px] rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-12 text-center shadow-sm">
-        <div className="w-10 h-10 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin mb-4" />
-        <div className="text-base font-semibold text-slate-800 dark:text-slate-200">
+      <div className="flex flex-col items-center justify-center min-h-[400px] rounded-3xl border border-[#E5E7EB] dark:border-slate-800 bg-white dark:bg-slate-900/60 p-12 text-center shadow-sm">
+        <div className="w-10 h-10 border-4 border-[#F97316] border-t-transparent rounded-full animate-spin mb-4" />
+        <div className="text-base font-semibold text-[#1F2937] dark:text-slate-200">
           Loading Campus Canteen Menu
         </div>
-        <div className="text-xs text-slate-500 mt-1">
+        <div className="text-xs text-[#6B7280] mt-1">
           Retrieving live menus, preparation queues, and active passes...
         </div>
       </div>
@@ -382,7 +382,7 @@ export default function StudentPortal() {
               ? "border-emerald-300 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-200"
               : banner.type === "error"
                 ? "border-rose-300 dark:border-rose-800 bg-rose-50 dark:bg-rose-950/40 text-rose-800 dark:text-rose-200"
-                : "border-indigo-300 dark:border-indigo-800 bg-indigo-50 dark:bg-indigo-950/40 text-indigo-800 dark:text-indigo-200"
+                : "border-[#FFEDD5] dark:border-orange-800 bg-[#FFF7ED] dark:bg-orange-950/40 text-[#EA580C] dark:text-orange-200"
           }`}
         >
           <div className="flex items-center gap-2">
@@ -391,7 +391,7 @@ export default function StudentPortal() {
             ) : banner.type === "error" ? (
               <XCircle className="w-4 h-4 shrink-0 text-rose-600 dark:text-rose-400" />
             ) : (
-              <Sparkles className="w-4 h-4 shrink-0 text-indigo-600 dark:text-indigo-400" />
+              <Sparkles className="w-4 h-4 shrink-0 text-[#F97316] dark:text-orange-400" />
             )}
             <span>{banner.text}</span>
           </div>
@@ -430,8 +430,8 @@ export default function StudentPortal() {
                   onClick={() => handleSelectOutlet(o.id)}
                   className={`px-4 py-2.5 rounded-2xl text-xs font-semibold transition-all shadow-sm flex items-center gap-2 ${
                     active
-                      ? "bg-indigo-600 text-white shadow-indigo-600/25 ring-2 ring-indigo-600/30"
-                      : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700"
+                      ? "bg-[#F97316] text-white shadow-[#F97316]/25 ring-2 ring-[#F97316]/30"
+                      : "bg-[#FFF7ED] dark:bg-slate-800 text-[#1F2937] dark:text-slate-300 hover:bg-[#FFEDD5] dark:hover:bg-slate-700"
                   }`}
                 >
                   <span className={`w-2 h-2 rounded-full ${o.status === "OPEN" ? "bg-emerald-400" : "bg-amber-400"}`} />
@@ -455,14 +455,14 @@ export default function StudentPortal() {
               placeholder="Search dishes, snacks, coffee, meals..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
+              className="w-full pl-10 pr-4 py-2 text-xs rounded-xl border border-[#E5E7EB] dark:border-slate-700 bg-[#FFF7ED] dark:bg-slate-950 text-[#1F2937] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#F97316] transition"
             />
           </div>
 
           {/* Filters: Category Pills + Veg Toggle + Sort */}
           <div className="flex flex-wrap items-center gap-2">
             {/* Category Pills */}
-            <div className="flex flex-wrap gap-1 bg-slate-100 dark:bg-slate-800/80 p-1 rounded-xl">
+            <div className="flex flex-wrap gap-1 bg-[#FFF7ED] dark:bg-slate-800/80 p-1 rounded-xl border border-[#FFEDD5] dark:border-slate-800">
               {categories.map((cat) => (
                 <button
                   key={cat}
@@ -470,8 +470,8 @@ export default function StudentPortal() {
                   onClick={() => setSelectedCategory(cat)}
                   className={`px-3 py-1.5 rounded-lg text-xs font-medium transition ${
                     selectedCategory === cat
-                      ? "bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm font-semibold"
-                      : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+                      ? "bg-white dark:bg-slate-900 text-[#F97316] dark:text-orange-400 shadow-sm font-semibold"
+                      : "text-[#6B7280] dark:text-slate-400 hover:text-[#1F2937] dark:hover:text-white"
                   }`}
                 >
                   {cat}
@@ -546,8 +546,8 @@ export default function StudentPortal() {
                     key={item.id}
                     className={`group rounded-3xl border overflow-hidden flex flex-col justify-between transition-all duration-200 ${
                       outOfStock
-                        ? "border-slate-200 dark:border-slate-800 bg-slate-100/70 dark:bg-slate-900/40 opacity-80"
-                        : "border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:shadow-lg hover:border-indigo-200 dark:hover:border-indigo-900/60"
+                        ? "border-[#E5E7EB] dark:border-slate-800 bg-slate-100/70 dark:bg-slate-900/40 opacity-80"
+                        : "border-[#E5E7EB] dark:border-slate-800 bg-white dark:bg-slate-900 hover:shadow-lg hover:border-[#F97316]/50 dark:hover:border-orange-900/60"
                     }`}
                   >
                     {/* Food Photography Container */}
@@ -608,10 +608,10 @@ export default function StudentPortal() {
                     <div className="p-4 flex-1 flex flex-col justify-between">
                       <div>
                         <div className="flex items-baseline justify-between gap-2">
-                          <h3 className="font-bold text-slate-900 dark:text-white text-base leading-snug">
+                          <h3 className="font-bold text-[#1F2937] dark:text-white text-base leading-snug">
                             {item.name}
                           </h3>
-                          <span className="text-base font-extrabold text-indigo-600 dark:text-indigo-400 shrink-0">
+                          <span className="text-base font-extrabold text-[#F97316] dark:text-orange-400 shrink-0">
                             ₹{item.price.toFixed(2)}
                           </span>
                         </div>
@@ -651,7 +651,7 @@ export default function StudentPortal() {
                             <button
                               type="button"
                               onClick={() => updateQty(item.id, 1)}
-                              className="w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center hover:bg-indigo-700 transition shadow-sm"
+                              className="w-8 h-8 rounded-xl bg-[#F97316] text-white flex items-center justify-center hover:bg-[#EA580C] transition shadow-sm"
                             >
                               <Plus className="w-3.5 h-3.5" />
                             </button>
@@ -661,7 +661,7 @@ export default function StudentPortal() {
                             type="button"
                             disabled={activeOutlet?.status === "CLOSED"}
                             onClick={() => addToCart(item)}
-                            className="w-full py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition shadow-sm shadow-indigo-600/20 flex items-center justify-center gap-1.5 disabled:opacity-50 disabled:cursor-not-allowed"
+                            className="w-full py-2.5 rounded-2xl bg-[#F97316] hover:bg-[#EA580C] text-white text-xs font-bold transition shadow-sm shadow-[#F97316]/25 flex items-center justify-center gap-1.5 disabled:opacity-50 disabled:cursor-not-allowed"
                           >
                             <Plus className="w-3.5 h-3.5" />
                             <span>{activeOutlet?.status === "CLOSED" ? "Kitchen Closed" : "Add to Order"}</span>
@@ -679,13 +679,13 @@ export default function StudentPortal() {
         {/* Right Sidebar: Cart & Checkout Form */}
         <div className="lg:col-span-4 space-y-6 lg:sticky lg:top-20">
           {/* Cart Card */}
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-sm space-y-5">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+          <div className="bg-white dark:bg-slate-900 border border-[#E5E7EB] dark:border-slate-800 rounded-3xl p-6 shadow-sm space-y-5">
+            <div className="flex items-center justify-between pb-3 border-b border-[#E5E7EB] dark:border-slate-800">
               <div className="flex items-center gap-2">
-                <ShoppingBag className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
-                <h3 className="font-bold text-slate-900 dark:text-white">Your Tray</h3>
+                <ShoppingBag className="w-5 h-5 text-[#F97316] dark:text-orange-400" />
+                <h3 className="font-bold text-[#1F2937] dark:text-white">Your Tray</h3>
               </div>
-              <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-800">
+              <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-[#FFF7ED] dark:bg-orange-950/60 text-[#F97316] dark:text-orange-400 border border-[#FFEDD5] dark:border-orange-800">
                 {cart.reduce((n, i) => n + i.quantity, 0)} items
               </span>
             </div>
@@ -745,13 +745,13 @@ export default function StudentPortal() {
                   required
                   value={studentName}
                   onChange={(e) => setStudentName(e.target.value)}
-                  className="w-full text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full text-xs rounded-xl border border-[#E5E7EB] dark:border-slate-700 bg-[#FFF7ED] dark:bg-slate-950 px-3 py-2 text-[#1F2937] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#F97316]"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">
+                  <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#6B7280] mb-1">
                     Group Code (Opt)
                   </label>
                   <div className="flex gap-1">
@@ -760,13 +760,13 @@ export default function StudentPortal() {
                       placeholder="e.g. GRP-101"
                       value={groupCode}
                       onChange={(e) => setGroupCode(e.target.value)}
-                      className="w-full text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-2.5 py-2 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                      className="w-full text-xs rounded-xl border border-[#E5E7EB] dark:border-slate-700 bg-[#FFF7ED] dark:bg-slate-950 px-2.5 py-2 text-[#1F2937] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#F97316]"
                     />
                     <button
                       type="button"
                       onClick={handleLookupGroup}
                       title="View Group Combined Orders"
-                      className="px-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 hover:bg-slate-200"
+                      className="px-2 rounded-xl bg-[#FFF7ED] dark:bg-slate-800 text-[#F97316] dark:text-orange-400 hover:bg-[#FFEDD5] border border-[#FFEDD5] dark:border-slate-700"
                     >
                       <Users className="w-3.5 h-3.5" />
                     </button>
@@ -774,13 +774,13 @@ export default function StudentPortal() {
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">
+                  <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#6B7280] mb-1">
                     Pickup Slot
                   </label>
                   <select
                     value={scheduledSlot}
                     onChange={(e) => setScheduledSlot(e.target.value)}
-                    className="w-full text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-2 py-2 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    className="w-full text-xs rounded-xl border border-[#E5E7EB] dark:border-slate-700 bg-[#FFF7ED] dark:bg-slate-950 px-2 py-2 text-[#1F2937] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#F97316]"
                   >
                     {SLOTS.map((s) => (
                       <option key={s} value={s}>
@@ -792,21 +792,21 @@ export default function StudentPortal() {
               </div>
 
               {groupInfo && (
-                <div className="rounded-xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800 p-2.5 text-xs text-indigo-900 dark:text-indigo-200">
+                <div className="rounded-xl bg-[#FFF7ED] dark:bg-orange-950/40 border border-[#FFEDD5] dark:border-orange-800 p-2.5 text-xs text-[#1F2937] dark:text-orange-200">
                   Group <strong>{groupInfo.group_code}</strong>: {groupInfo.member_count} orders, combined ₹{groupInfo.combined_total}
                 </div>
               )}
 
-              <label className="flex items-center justify-between rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 px-3 py-2 cursor-pointer text-xs">
-                <span className="flex items-center gap-2 text-slate-700 dark:text-slate-300 font-medium">
-                  <CreditCard className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
+              <label className="flex items-center justify-between rounded-xl bg-[#FFF7ED] dark:bg-slate-800/50 border border-[#E5E7EB] dark:border-slate-700 px-3 py-2 cursor-pointer text-xs">
+                <span className="flex items-center gap-2 text-[#1F2937] dark:text-slate-300 font-medium">
+                  <CreditCard className="w-3.5 h-3.5 text-[#F97316] dark:text-orange-400" />
                   Simulate Payment Gateway
                 </span>
                 <input
                   type="checkbox"
                   checked={simulateSuccess}
                   onChange={(e) => setSimulateSuccess(e.target.checked)}
-                  className="rounded text-indigo-600 focus:ring-indigo-500"
+                  className="rounded text-[#F97316] focus:ring-[#F97316]"
                 />
               </label>
 
@@ -841,7 +841,7 @@ export default function StudentPortal() {
                 <button
                   type="submit"
                   disabled={cart.length === 0 || submitting || activeOutlet?.status === "CLOSED"}
-                  className="px-5 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-md shadow-indigo-600/30 transition disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="px-5 py-3 rounded-2xl bg-[#F97316] hover:bg-[#EA580C] text-white font-bold text-xs shadow-md shadow-[#F97316]/25 transition disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {submitting
                     ? "Placing Order..."
@@ -855,11 +855,11 @@ export default function StudentPortal() {
 
           {/* Digital QR Meal Pass (If order just placed) */}
           {latestPass && (
-            <div className="rounded-3xl border-2 border-indigo-500/40 bg-gradient-to-br from-indigo-500/5 to-indigo-600/10 p-6 space-y-4 shadow-sm animate-in fade-in duration-300">
+            <div className="rounded-3xl border-2 border-[#F97316]/40 bg-gradient-to-br from-[#FFF7ED] to-[#FFEDD5]/60 dark:from-orange-950/40 dark:to-slate-900 p-6 space-y-4 shadow-sm animate-in fade-in duration-300">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
-                  <span className="font-extrabold text-xs uppercase tracking-wider text-indigo-700 dark:text-indigo-300">
+                  <span className="font-extrabold text-xs uppercase tracking-wider text-[#EA580C] dark:text-orange-300">
                     Active Digital Pass
                   </span>
                 </div>
@@ -887,15 +887,15 @@ export default function StudentPortal() {
                   </div>
                 )}
 
-                <div className="pt-2 border-t border-slate-100 dark:border-slate-800">
-                  <div className="text-[10px] font-semibold text-slate-500 uppercase tracking-wider">One-Time QR Token</div>
-                  <div className="text-base font-mono font-bold tracking-widest text-indigo-600 dark:text-indigo-400 break-all select-all">
+                <div className="pt-2 border-t border-[#E5E7EB] dark:border-slate-800">
+                  <div className="text-[10px] font-semibold text-[#6B7280] uppercase tracking-wider">One-Time QR Token</div>
+                  <div className="text-base font-mono font-bold tracking-widest text-[#F97316] dark:text-orange-400 break-all select-all">
                     {latestPass.qr_token}
                   </div>
                   <button
                     type="button"
                     onClick={() => copyToken(latestPass.qr_token)}
-                    className="mt-1.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 transition"
+                    className="mt-1.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-medium bg-[#FFF7ED] dark:bg-slate-800 text-[#1F2937] dark:text-slate-300 hover:bg-[#FFEDD5] border border-[#FFEDD5] dark:border-slate-700 transition"
                   >
                     <Copy className="w-3 h-3" />
                     <span>{copiedToken ? "Copied to Clipboard!" : "Copy Token for Scanner"}</span>
@@ -904,7 +904,7 @@ export default function StudentPortal() {
               </div>
 
               {/* Kitchen, Prep Time & Order Details */}
-              <div className="text-xs text-slate-600 dark:text-slate-400 space-y-1.5 bg-white/60 dark:bg-slate-900/60 p-3.5 rounded-2xl border border-indigo-100 dark:border-indigo-900/30">
+              <div className="text-xs text-[#6B7280] dark:text-slate-400 space-y-1.5 bg-white/90 dark:bg-slate-900/60 p-3.5 rounded-2xl border border-[#FFEDD5] dark:border-orange-900/30">
                 <div className="flex items-center justify-between">
                   <span>Kitchen Outlet:</span>
                   <strong className="text-slate-900 dark:text-white">{latestPass.outlet_name}</strong>
@@ -952,7 +952,7 @@ export default function StudentPortal() {
         </div>
 
         {refundOutcome && (
-          <div className="rounded-2xl border border-indigo-200 dark:border-indigo-800 bg-indigo-50 dark:bg-indigo-950/40 p-4 text-xs text-indigo-900 dark:text-indigo-200 space-y-1">
+          <div className="rounded-2xl border border-[#FFEDD5] dark:border-orange-800 bg-[#FFF7ED] dark:bg-orange-950/40 p-4 text-xs text-[#1F2937] dark:text-orange-200 space-y-1">
             <div className="font-bold">Cancellation & Refund Response:</div>
             <div>Reason: {refundOutcome.reason}</div>
             <div>
@@ -1016,7 +1016,7 @@ export default function StudentPortal() {
                                   ? "bg-amber-100 dark:bg-amber-950/70 text-amber-700 dark:text-amber-300"
                                   : statusVal === "CANCELLED"
                                     ? "bg-rose-100 dark:bg-rose-950/70 text-rose-700 dark:text-rose-300"
-                                    : "bg-indigo-100 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300"
+                                    : "bg-[#FFEDD5] dark:bg-orange-950/70 text-[#EA580C] dark:text-orange-300"
                           }`}
                         >
                           {statusVal}
@@ -1028,7 +1028,7 @@ export default function StudentPortal() {
                             <button
                               type="button"
                               onClick={() => setViewingQrPass(o)}
-                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 font-semibold text-[11px] transition"
+                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[#EA580C] dark:text-orange-400 bg-[#FFF7ED] dark:bg-orange-950/60 hover:bg-[#FFEDD5] dark:hover:bg-orange-900/60 border border-[#FFEDD5] dark:border-orange-800/40 font-semibold text-[11px] transition"
                             >
                               <QrCode className="w-3 h-3" />
                               <span>QR Pass</span>
@@ -1057,10 +1057,10 @@ export default function StudentPortal() {
       {/* Review Submission & AI Dining Assistant */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Student Feedback Card */}
-        <div className="lg:col-span-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-sm space-y-4">
-          <div className="flex items-center gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
-            <MessageSquarePlus className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
-            <h3 className="font-bold text-slate-900 dark:text-white">Canteen Experience Review</h3>
+        <div className="lg:col-span-5 bg-white dark:bg-slate-900 border border-[#E5E7EB] dark:border-slate-800 rounded-3xl p-6 shadow-sm space-y-4">
+          <div className="flex items-center gap-2 pb-3 border-b border-[#E5E7EB] dark:border-slate-800">
+            <MessageSquarePlus className="w-5 h-5 text-[#F97316] dark:text-orange-400" />
+            <h3 className="font-bold text-[#1F2937] dark:text-white">Canteen Experience Review</h3>
           </div>
 
           <form onSubmit={handleSubmitReview} className="space-y-4 text-xs">
@@ -1115,14 +1115,14 @@ export default function StudentPortal() {
                 value={reviewComment}
                 onChange={(e) => setReviewComment(e.target.value)}
                 placeholder="How was the food quality, taste, hygiene, or queue waiting time?"
-                className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full rounded-xl border border-[#E5E7EB] dark:border-slate-700 bg-[#FFF7ED] dark:bg-slate-950 px-3 py-2 text-[#1F2937] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#F97316]"
               />
             </div>
 
             <button
               type="submit"
               disabled={reviewSubmitting || !reviewComment.trim()}
-              className="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold transition disabled:opacity-50"
+              className="w-full py-2.5 rounded-xl bg-[#F97316] hover:bg-[#EA580C] text-white font-bold transition disabled:opacity-50"
             >
               {reviewSubmitting ? "Submitting..." : "Submit Feedback"}
             </button>
@@ -1184,9 +1184,9 @@ export default function StudentPortal() {
               </div>
             </div>
 
-            <div className="p-3 bg-slate-50 dark:bg-slate-950 rounded-2xl border border-slate-100 dark:border-slate-800 text-center space-y-1.5">
-              <div className="text-[10px] uppercase font-bold text-slate-400">One-Time Token</div>
-              <div className="text-xs font-mono font-bold tracking-wider text-indigo-600 dark:text-indigo-400 select-all">
+            <div className="p-3 bg-[#FFF7ED] dark:bg-slate-950 rounded-2xl border border-[#FFEDD5] dark:border-slate-800 text-center space-y-1.5">
+              <div className="text-[10px] uppercase font-bold text-[#6B7280]">One-Time Token</div>
+              <div className="text-xs font-mono font-bold tracking-wider text-[#F97316] dark:text-orange-400 select-all">
                 {viewingQrPass.qr_token}
               </div>
               <button

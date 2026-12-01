@@ -1,16 +1,16 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
 
 const ThemeContext = createContext({
-  theme: "dark",
+  theme: "light",
   toggleTheme: () => {},
   setTheme: () => {},
 });
 
 export function ThemeProvider({ children }) {
   const [theme, setThemeState] = useState(() => {
-    const saved = localStorage.getItem("galley_theme");
+    const saved = localStorage.getItem("orderly_theme");
     if (saved === "light" || saved === "dark") return saved;
-    return "dark"; // Default to dark for sleek modern SaaS palette
+    return "light"; // Default to clean white & orange Orderly identity
   });
 
   useEffect(() => {
@@ -20,7 +20,7 @@ export function ThemeProvider({ children }) {
     } else {
       root.classList.remove("dark");
     }
-    localStorage.setItem("galley_theme", theme);
+    localStorage.setItem("orderly_theme", theme);
   }, [theme]);
 
   const toggleTheme = () => {

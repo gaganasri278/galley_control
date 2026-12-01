@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
-import { AlertTriangle, ArrowLeft, CheckCircle2, ChefHat, Mail, Send } from "lucide-react";
+import { AlertTriangle, ArrowLeft, CheckCircle2, Mail, Send } from "lucide-react";
 import { Link } from "react-router-dom";
 import { forgotPassword, getEmailStatus } from "../api/client";
+import OrderlyLogo from "../components/OrderlyLogo";
 
 export default function ForgotPasswordPage() {
   const [email, setEmail] = useState("");
@@ -39,27 +40,15 @@ export default function ForgotPasswordPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#0b0f19] text-slate-900 dark:text-slate-100 flex items-center justify-center p-4 sm:p-6 transition-colors duration-200">
-      <div className="max-w-md w-full bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-8 shadow-sm space-y-6">
+    <div className="min-h-screen bg-gradient-to-b from-[#FFF7ED] via-white to-white dark:bg-[#0b0f19] text-[#1F2937] dark:text-slate-100 flex items-center justify-center p-4 sm:p-6 transition-colors duration-200">
+      <div className="max-w-md w-full bg-white dark:bg-slate-900 rounded-3xl border border-[#E5E7EB] dark:border-slate-800 p-8 shadow-sm space-y-6">
         {/* Brand Header */}
         <div className="space-y-3">
-          <div className="flex items-center gap-3">
-            <div className="h-10 w-10 rounded-xl bg-gradient-to-tr from-indigo-700 to-indigo-500 flex items-center justify-center text-white shadow-md shadow-indigo-500/20">
-              <ChefHat className="w-5 h-5" />
-            </div>
-            <div>
-              <div className="text-base font-extrabold tracking-tight text-slate-900 dark:text-white leading-none">
-                GALLEY<span className="text-indigo-600 dark:text-indigo-400"> CONTROL</span>
-              </div>
-              <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400 mt-0.5">
-                Password Recovery
-              </div>
-            </div>
-          </div>
+          <OrderlyLogo size="md" subtitle="Password Recovery" />
 
           <div>
-            <h1 className="text-xl font-bold text-slate-900 dark:text-white">Reset Your Password</h1>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+            <h1 className="text-xl font-bold text-[#1F2937] dark:text-white">Reset Your Password</h1>
+            <p className="text-xs text-[#6B7280] dark:text-slate-400 mt-1">
               Enter your registered email address to receive a secure, single-use reset link.
             </p>
           </div>
@@ -69,13 +58,13 @@ export default function ForgotPasswordPage() {
         {emailStatus && !emailStatus.configured && (
           <div
             role="status"
-            className="rounded-2xl border border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/40 p-4 text-xs text-amber-900 dark:text-amber-200 shadow-sm space-y-1.5"
+            className="rounded-2xl border border-[#FFEDD5] dark:border-orange-800 bg-[#FFF7ED] dark:bg-orange-950/40 p-4 text-xs text-[#1F2937] dark:text-orange-200 shadow-sm space-y-1.5"
           >
-            <div className="flex items-center gap-2 font-bold text-amber-800 dark:text-amber-300">
-              <AlertTriangle className="w-4 h-4 shrink-0 text-amber-600 dark:text-amber-400" />
+            <div className="flex items-center gap-2 font-bold text-[#EA580C] dark:text-orange-300">
+              <AlertTriangle className="w-4 h-4 shrink-0 text-[#F97316]" />
               <span>SMTP email delivery is not configured (noop).</span>
             </div>
-            <p className="text-[11px] text-amber-700 dark:text-amber-300 leading-relaxed">
+            <p className="text-[11px] text-[#6B7280] dark:text-orange-300 leading-relaxed">
               Outgoing mail delivery is currently disabled. To dispatch real password-reset emails, configure <code>SMTP_HOST</code>, <code>SMTP_PORT</code>, <code>SMTP_USER</code>, and <code>SMTP_PASSWORD</code> in <code>backend/.env</code>.
             </p>
           </div>
@@ -105,7 +94,7 @@ export default function ForgotPasswordPage() {
             <div className="pt-2 text-center">
               <Link
                 to="/login"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-md shadow-indigo-600/20 transition"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#F97316] hover:bg-[#EA580C] text-white font-bold text-xs shadow-md shadow-orange-500/20 transition"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 <span>Return to Sign In</span>
@@ -117,12 +106,12 @@ export default function ForgotPasswordPage() {
             <div className="space-y-1.5">
               <label
                 htmlFor="reset-email"
-                className="block text-xs font-semibold text-slate-700 dark:text-slate-300"
+                className="block text-xs font-semibold text-[#1F2937] dark:text-slate-300"
               >
                 Registered Email Address
               </label>
               <div className="relative">
-                <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <Mail className="w-4 h-4 text-[#6B7280] absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input
                   id="reset-email"
                   type="email"
@@ -131,7 +120,7 @@ export default function ForgotPasswordPage() {
                   placeholder="you@campus.edu"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 pl-10 pr-4 py-3 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full rounded-2xl bg-[#FFF7ED]/50 dark:bg-slate-950 border border-[#E5E7EB] dark:border-slate-700 pl-10 pr-4 py-3 text-xs text-[#1F2937] dark:text-white placeholder:text-[#6B7280]/70 focus:outline-none focus:ring-2 focus:ring-[#F97316]"
                 />
               </div>
             </div>
@@ -139,7 +128,7 @@ export default function ForgotPasswordPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="w-full py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-md shadow-indigo-600/30 disabled:opacity-50 flex items-center justify-center gap-2 transition"
+              className="w-full py-3 rounded-2xl bg-[#F97316] hover:bg-[#EA580C] text-white font-bold text-xs shadow-md shadow-orange-500/25 disabled:opacity-50 flex items-center justify-center gap-2 transition"
             >
               <Send className="w-4 h-4" />
               <span>{submitting ? "Sending Request..." : "Send Password Reset Link"}</span>
@@ -147,17 +136,17 @@ export default function ForgotPasswordPage() {
           </form>
         )}
 
-        <div className="flex items-center justify-between text-xs pt-4 border-t border-slate-100 dark:border-slate-800">
+        <div className="flex items-center justify-between text-xs pt-4 border-t border-[#E5E7EB] dark:border-slate-800">
           <Link
             to="/login"
-            className="inline-flex items-center gap-1.5 text-slate-600 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 font-medium transition"
+            className="inline-flex items-center gap-1.5 text-[#6B7280] dark:text-slate-400 hover:text-[#F97316] font-medium transition"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Back to Sign In</span>
           </Link>
           <Link
             to="/reset-password"
-            className="text-indigo-600 dark:text-indigo-400 hover:underline font-medium"
+            className="text-[#F97316] hover:text-[#EA580C] hover:underline font-medium"
           >
             Have a reset token?
           </Link>
