@@ -415,7 +415,14 @@ export default function CounterScanner() {
                 Kitchen Active Tickets Quick-Fill
               </div>
               <div className="flex flex-wrap gap-1.5">
-                {orders.slice(0, 6).map((o) => (
+                {orders
+                  .slice()
+                  .sort(
+                    (a, b) =>
+                      (a.qr_status === "ACTIVE" ? 0 : 1) - (b.qr_status === "ACTIVE" ? 0 : 1)
+                  )
+                  .slice(0, 8)
+                  .map((o) => (
                   <button
                     key={o.id}
                     type="button"

@@ -202,6 +202,9 @@ export const cancelOrder = (orderId, reason) =>
 export const markOrderPreparing = (orderId) =>
   apiRequest(`/api/orders/${orderId}/prepare`, { method: "POST" });
 
+export const markOrderReady = (orderId) =>
+  apiRequest(`/api/orders/${orderId}/ready`, { method: "POST" });
+
 export const verifyQrToken = (token) =>
   apiRequest("/api/qr/verify", {
     method: "POST",

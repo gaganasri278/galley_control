@@ -460,3 +460,11 @@ def reset_database(db_path: str | None = None) -> None:
                 db.execute(text(f"ALTER SEQUENCE {tbl}_id_seq RESTART WITH 1"))
         db.flush()
         seed_database(db)
+        # Preserve organisation membership for any registered non-admin accounts
+        default_org = db.execute(select(Organisation).order_by(Organisation.id)).scalars().first()
+        if default_org:
+            db.execute(
+                update(User)
+                .where(User.role != "admin", User.organisation_id.is_(None))
+                .values(organisation_id=default_org.id)
+            )

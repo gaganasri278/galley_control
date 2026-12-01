@@ -38,6 +38,7 @@ import {
   fetchOrgSummary,
   fetchOutletDashboard,
   markOrderPreparing,
+  markOrderReady,
   resolveReview,
   updateMenuItem,
   updateOrgOutlet,
@@ -124,9 +125,9 @@ export default function OutletManagerDashboard() {
     password: "",
   });
 
-  const loadData = useCallback(async () => {
+  const loadData = useCallback(async (silent = false) => {
     setError("");
-    setLoading(true);
+    if (!silent) setLoading(true);
     try {
       const res = await fetchOutletDashboard(selectedOutletId);
       setData(res);
@@ -135,15 +136,26 @@ export default function OutletManagerDashboard() {
         setOrgSummary(orgRes);
       }
     } catch (err) {
-      setError(err.message || "Failed to load outlet dashboard.");
+      if (!silent) {
+        setError(err.message || "Failed to load outlet dashboard.");
+      }
     } finally {
-      setLoading(false);
+      if (!silent) setLoading(false);
     }
   }, [selectedOutletId]);
 
   useEffect(() => {
     loadData();
   }, [loadData, refreshNonce]);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      if (typeof document === "undefined" || document.visibilityState === "visible") {
+        loadData(true);
+      }
+    }, 10000);
+    return () => clearInterval(timer);
+  }, [loadData]);
 
   const handleSelectOutlet = (oid) => {
     setSelectedOutletId(Number(oid));
@@ -156,7 +168,22 @@ export default function OutletManagerDashboard() {
     try {
       await markOrderPreparing(orderId);
       setNotice(`Order ${orderCode} status updated to PREPARING.`);
-      await loadData();
+      await loadData(true);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setBusyId(null);
+    }
+  };
+
+  const handleReady = async (orderId, orderCode) => {
+    setBusyId(`ready-${orderId}`);
+    setError("");
+    setNotice("");
+    try {
+      await markOrderReady(orderId);
+      setNotice(`Order ${orderCode} is now READY for counter pickup.`);
+      await loadData(true);
     } catch (err) {
       setError(err.message);
     } finally {
@@ -760,31 +787,43 @@ export default function OutletManagerDashboard() {
       </div>
 
       {/* Navigation Tabs: Kitchen Queue vs Menu & Dishes Studio */}
-      <div className="flex items-center gap-3 border-b border-slate-200 dark:border-slate-800 pb-2">
-        <button
-          type="button"
-          onClick={() => setActiveTab("queue")}
-          className={`flex items-center gap-2 px-5 py-2.5 rounded-2xl text-xs font-bold transition ${
-            activeTab === "queue"
-              ? "bg-indigo-600 text-white shadow-md shadow-indigo-600/25"
-              : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
-          }`}
-        >
-          <ChefHat className="w-4 h-4" />
-          <span>Live Kitchen Queue ({orders.length})</span>
-        </button>
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-2">
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={() => setActiveTab("queue")}
+            className={`flex items-center gap-2 px-5 py-2.5 rounded-2xl text-xs font-bold transition ${
+              activeTab === "queue"
+                ? "bg-indigo-600 text-white shadow-md shadow-indigo-600/25"
+                : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+            }`}
+          >
+            <ChefHat className="w-4 h-4" />
+            <span>Live Kitchen Queue ({orders.length})</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setActiveTab("menu")}
+            className={`flex items-center gap-2 px-5 py-2.5 rounded-2xl text-xs font-bold transition ${
+              activeTab === "menu"
+                ? "bg-indigo-600 text-white shadow-md shadow-indigo-600/25"
+                : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+            }`}
+          >
+            <UtensilsCrossed className="w-4 h-4" />
+            <span>Menu & Food Photo Studio ({menuItems.length})</span>
+          </button>
+        </div>
 
         <button
           type="button"
-          onClick={() => setActiveTab("menu")}
-          className={`flex items-center gap-2 px-5 py-2.5 rounded-2xl text-xs font-bold transition ${
-            activeTab === "menu"
-              ? "bg-indigo-600 text-white shadow-md shadow-indigo-600/25"
-              : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
-          }`}
+          onClick={() => loadData(true)}
+          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+          title="Refresh kitchen queue & inventory"
         >
-          <UtensilsCrossed className="w-4 h-4" />
-          <span>Menu & Food Photo Studio ({menuItems.length})</span>
+          <RefreshCw className="w-3.5 h-3.5" />
+          <span>Refresh</span>
         </button>
       </div>
 
@@ -816,11 +855,13 @@ export default function OutletManagerDashboard() {
                         className={`text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full ${
                           ord.order_status === "COLLECTED"
                             ? "bg-slate-100 dark:bg-slate-800 text-slate-500"
-                            : ord.order_status === "READY"
-                              ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300"
-                              : ord.order_status === "PREPARING"
-                                ? "bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300"
-                                : "bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300"
+                            : ord.order_status === "CANCELLED"
+                              ? "bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300"
+                              : ord.order_status === "READY"
+                                ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300"
+                                : ord.order_status === "PREPARING"
+                                  ? "bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300"
+                                  : "bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300"
                         }`}
                       >
                         {ord.order_status}
@@ -851,6 +892,16 @@ export default function OutletManagerDashboard() {
                           className="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold transition shadow-sm"
                         >
                           {busyId === `prep-${ord.id}` ? "Updating..." : "Mark Preparing"}
+                        </button>
+                      )}
+                      {ord.order_status === "PREPARING" && (
+                        <button
+                          type="button"
+                          disabled={busyId === `ready-${ord.id}`}
+                          onClick={() => handleReady(ord.id, ord.order_code)}
+                          className="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold transition shadow-sm"
+                        >
+                          {busyId === `ready-${ord.id}` ? "Updating..." : "Mark Ready"}
                         </button>
                       )}
                       {ord.qr_status === "ACTIVE" && (

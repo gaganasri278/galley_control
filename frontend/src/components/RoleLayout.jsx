@@ -75,6 +75,14 @@ export default function RoleLayout() {
   }, [location.pathname]);
 
   const handleResetDemo = async () => {
+    if (
+      typeof window !== "undefined" &&
+      !window.confirm(
+        "Reset demo data? This clears live orders and resets menu stock to seeded defaults."
+      )
+    ) {
+      return;
+    }
     setLayoutError("");
     setResetting(true);
     try {
@@ -277,7 +285,9 @@ export default function RoleLayout() {
                 Gemini
               </span>
             ) : (
-              <span className="text-[10px] text-slate-400 font-mono">SQLite</span>
+              <span className="text-[10px] text-slate-400 font-mono">
+                {health?.database_dialect === "postgresql" ? "Postgres" : "Rule AI"}
+              </span>
             )}
           </div>
 

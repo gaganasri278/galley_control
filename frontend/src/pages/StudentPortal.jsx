@@ -111,8 +111,21 @@ export default function StudentPortal() {
         fetchCatalogOverview(),
         fetchOrders(false),
       ]);
+      const fetchedOrders = ordData.orders || [];
       setCatalog(catData);
-      setOrders(ordData.orders || []);
+      setOrders(fetchedOrders);
+      setLatestPass((prev) => {
+        if (!prev) return prev;
+        const match = fetchedOrders.find(
+          (o) => o.id === prev.order_id || o.order_code === prev.order_code
+        );
+        if (!match) return prev;
+        return {
+          ...prev,
+          order_status: match.order_status,
+          qr_status: match.qr_status,
+        };
+      });
       if (catData.outlets?.length && !catData.outlets.some((o) => o.id === selectedOutletId)) {
         setSelectedOutletId(catData.outlets[0].id);
       }
@@ -126,6 +139,15 @@ export default function StudentPortal() {
   useEffect(() => {
     loadStudentData();
   }, [loadStudentData, refreshNonce]);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      if (typeof document === "undefined" || document.visibilityState === "visible") {
+        loadStudentData();
+      }
+    }, 10000);
+    return () => clearInterval(timer);
+  }, [loadStudentData]);
 
   const onDataChanged = loadStudentData;
 

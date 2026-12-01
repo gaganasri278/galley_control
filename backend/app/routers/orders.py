@@ -209,13 +209,16 @@ def cancel_or_refund_order(
     )
 
 
-@router.post("/{order_id}/prepare")
-def mark_order_preparing(
+def _transition_order_status(
+    db: Session,
     order_id: int,
-    current_user: dict = Depends(require_roles("outlet_manager", "admin")),
-    db: Session = Depends(get_db),
-):
-    """Transition a PLACED order to PREPARING strictly within permitted tenant/outlet scope."""
+    *,
+    expected_status: str,
+    new_status: str,
+    audit_action: str,
+    current_user: dict,
+) -> dict:
+    """Transition an order status strictly within permitted tenant and outlet scope."""
     order = db.execute(select(Order).where(Order.id == order_id)).scalar_one_or_none()
     if not order:
         raise HTTPException(status_code=404, detail="Order not found.")
@@ -233,16 +236,16 @@ def mark_order_preparing(
                 detail="Cannot modify orders belonging to another outlet.",
             )
 
-    if order.order_status != "PLACED":
+    if order.order_status != expected_status:
         raise HTTPException(
             status_code=400,
-            detail=f"Order {order.order_code} is currently '{order.order_status}' and cannot move to PREPARING.",
+            detail=f"Order {order.order_code} is currently '{order.order_status}' and cannot move to {new_status}.",
         )
-    order.order_status = "PREPARING"
+    order.order_status = new_status
     record_audit_log(
         db,
         organisation_id=order.organisation_id,
-        action="ORDER_MARKED_PREPARING",
+        action=audit_action,
         resource_type="order",
         resource_id=order.id,
         actor_user_id=current_user["id"],
@@ -250,4 +253,38 @@ def mark_order_preparing(
         details={"order_code": order.order_code},
     )
     db.flush()
-    return {"order_id": order.id, "order_code": order.order_code, "order_status": "PREPARING"}
+    return {"order_id": order.id, "order_code": order.order_code, "order_status": new_status}
+
+
+@router.post("/{order_id}/prepare")
+def mark_order_preparing(
+    order_id: int,
+    current_user: dict = Depends(require_roles("outlet_manager", "admin")),
+    db: Session = Depends(get_db),
+):
+    """Transition a PLACED order to PREPARING strictly within permitted tenant/outlet scope."""
+    return _transition_order_status(
+        db,
+        order_id,
+        expected_status="PLACED",
+        new_status="PREPARING",
+        audit_action="ORDER_MARKED_PREPARING",
+        current_user=current_user,
+    )
+
+
+@router.post("/{order_id}/ready")
+def mark_order_ready(
+    order_id: int,
+    current_user: dict = Depends(require_roles("outlet_manager", "admin")),
+    db: Session = Depends(get_db),
+):
+    """Transition a PREPARING order to READY strictly within permitted tenant/outlet scope."""
+    return _transition_order_status(
+        db,
+        order_id,
+        expected_status="PREPARING",
+        new_status="READY",
+        audit_action="ORDER_MARKED_READY",
+        current_user=current_user,
+    )

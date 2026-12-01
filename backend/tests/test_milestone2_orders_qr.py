@@ -179,3 +179,52 @@ def test_uncollected_order_cancellation_and_demo_reset(tmp_path, monkeypatch):
         assert len(orders_after) == 0
         cat_reset = client.get("/api/catalog/overview", headers=adm).json()
         assert [o["id"] for o in cat_reset["outlets"]] == [1, 2, 3]
+
+
+def test_order_prepare_and_ready_lifecycle(tmp_path, monkeypatch):
+    with _setup_client(tmp_path, monkeypatch) as client:
+        stu = _auth_headers(client, "student@galley.edu", "Student@123")
+        mgr = _auth_headers(client, "manager@galley.edu", "Manager@123")
+        mgr2 = _auth_headers(client, "manager2@galley.edu", "Manager@123")
+
+        cat = client.get("/api/catalog/overview", headers=stu).json()
+        dosa = next(i for i in cat["menu_items"] if i["name"] == "Masala Dosa")
+
+        checkout = client.post(
+            "/api/orders/checkout",
+            headers=stu,
+            json={
+                "outlet_id": dosa["outlet_id"],
+                "student_name": "Ananya",
+                "items": [{"menu_item_id": dosa["id"], "quantity": 1}],
+                "simulate_payment_success": True,
+            },
+        )
+        assert checkout.status_code == 200
+        order_id = checkout.json()["order_id"]
+        token = checkout.json()["qr_token"]
+
+        # Cannot jump directly from PLACED to READY
+        bad_ready = client.post(f"/api/orders/{order_id}/ready", headers=mgr)
+        assert bad_ready.status_code == 400
+
+        # Cross-outlet manager cannot transition order
+        cross_prep = client.post(f"/api/orders/{order_id}/prepare", headers=mgr2)
+        assert cross_prep.status_code == 403
+
+        # PLACED -> PREPARING -> READY -> COLLECTED
+        prep = client.post(f"/api/orders/{order_id}/prepare", headers=mgr)
+        assert prep.status_code == 200
+        assert prep.json()["order_status"] == "PREPARING"
+
+        ready = client.post(f"/api/orders/{order_id}/ready", headers=mgr)
+        assert ready.status_code == 200
+        assert ready.json()["order_status"] == "READY"
+
+        scan = client.post("/api/qr/verify", headers=mgr, json={"token": token})
+        assert scan.status_code == 200
+        assert scan.json()["valid"] is True
+
+        orders_after = client.get("/api/orders", headers=stu).json()["orders"]
+        matched = next(o for o in orders_after if o["id"] == order_id)
+        assert matched["order_status"] == "COLLECTED"
